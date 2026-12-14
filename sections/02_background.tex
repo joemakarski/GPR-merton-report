@@ -3,7 +3,7 @@
 \subsection{Overview}
 
 %what parking suspension are
-Parking suspension involve applying to  suspend bays at relatively short notice. Applicants include:
+Parking suspension involves applying to suspend bays at relatively short notice. Applicants include:
 \begin{itemize}
         \item Homeowners and renters moving house
         \item Builders, tradespeople, and contractors
@@ -11,8 +11,6 @@ Parking suspension involve applying to  suspend bays at relatively short notice.
         \item Drivers needing temporary access
 \end{itemize}
 
-
-(include stakehodler map???)
 
 %the normal workflow
 Merton Council currently handles parking suspensions largely through manual processes. Under Merton’s published suspension rules (effective April 2026)\cite{merton_suspension_terms}, applicants must apply at least ten full working days in advance and pay upfront. Applications are submitted via an online form on the council's website \cite{merton_suspensions}; steps include entering personal details, specifying location and date, then pre-emptively submitting payment. The details are logged by the back-office in a SharePoint Excel spreadsheet for audit. A street sign and waiver is filled in from a template, with the waiver emailed back to the applicant, and the sign printed out for collection. Field engineers collect printed job sheets at 10:00 AM daily, to deploy the physical suspension signs at least seven days in advance of suspension. The applicant can display the parking waiver on their vehicle to prove permission. If unauthorised vehicles block the parking bay, the office can be called to dispatch an enforcement officer who issues a Penalty Charge Notice (PCN). 
@@ -36,10 +34,14 @@ Other authorities and national initiatives demonstrate possibilities on how to r
     \label{fig:westminster-map}
 \end{figure}
 
+% gpt'd; review this
+\subsection{Stakeholder Analysis}
 
-\subsection{Stakeholders}
+To avoid designing only for the people who use the form and the back-office tools, a stakeholder onion model was created (Figure~\ref{fig:onion}). This maps actors by how closely they interact with a parking suspension, across three rings: \textbf{Direct}, \textbf{Operational}, and \textbf{Indirect}. 
 
-The stakeholders are yada yada... (Figure~\ref{fig:onion})
+The \textbf{Direct} ring contains those who use the service day to day: domestic and commercial applicants, back-office staff, and field engineers. The \textbf{Operational} ring contains actors who never use the system themselves but whose work determines whether it is reliable, including Civil Enforcement Officers (CEOs), Traffic and Highways street-data owners, utility operators, and supporting data and payment systems. The \textbf{Indirect} ring contains those affected by a suspension without taking part in it, such as neighbouring residents and businesses, general road users, and Merton leadership and finance.
+
+Mapping the stakeholders in this way showed three things that shaped our design. First, applicants are the only external voice in the direct ring, so the current process is largely seen through council eyes. Second, the operational ring holds the actors most able to cause conflicts (for example, unplanned utility works), which is why ParkFlow focuses on detecting clashes. Third, the people most affected by a suspension, such as neighbours and blue badge holders, sit in the outermost ring with no route to influence it. We therefore treat the Direct and Operational rings as direct stakeholders in the Value Sensitive Design (CITE!) sense, and the Indirect ring as indirect stakeholders.
 
 \begin{figure}
     \centering
