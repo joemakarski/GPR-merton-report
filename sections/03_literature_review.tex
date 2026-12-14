@@ -1,1 +1,30 @@
 \section{Literature Review}
+
+\subsection{Provisional research question (Integration/Consistency) \& Proposal:} 
+
+How can MPBO maintain a canonical, temporally-consistent dataset of parking bay suspensions by integrating updates from an external GIS system (Alloy) and internal operational records?
+
+or:
+
+“Design and evaluation of an integrated geospatial-temporal data pipeline for kerbside suspension management.” 
+
+We propose an event-driven hybrid pipeline that ingests geospatial updates as events into a spatio-temporal database. It reconciles geographic information with workflow transactions to reduce data and operational conflicts resulting in an efficient auditable system with end-to-end traceability. 
+
+%gpt text
+RQ2 (Provenance and Trust): Does capturing detailed provenance (source, time, author) for every update improve users’ confidence in the parking suspension map?
+
+Subquestions: What provenance metadata matters to staff and the public? How to visualize or audit this provenance?
+Hypothesis: Exposing provenance (e.g. “This suspension was entered by Alice at 10:15 on Sept 1; the bay location was last updated from Alloy on Aug 30”) will allow faster error detection and higher trust, compared to a system without provenance.
+Comments: This leans on [47] and [48] insights, and could involve user interviews or surveys. It may be harder to “measure” trust quantitatively, but we can at least prototype a provenance-tracking feature for evaluation.
+%end gpt text
+
+%gpt text
+Workflow Systems in Local Government
+Digitising Merton’s spreadsheet workflows is a core objective. Local governments often struggle with fragmented processes: one industry report calls workflow automation “foundational” for modernisation. In government, workflows (approvals, permit issuance, notifications) historically rely on emails and paper, leading to opaque processes and slow turnarounds. Key insights from digital government literature:
+
+Transparency: Providing applicants (e.g. residents requesting suspensions) with status updates increases trust and reduces repeat inquiries. Our dashboard could show “pending approvals” or “finalised orders.”
+Auditability: Every workflow step should be logged (who approved when). This aligns with provenance above.
+Interoperability: To avoid new silos, integration should follow standards. For example, using open APIs or data formats means future tools can connect easily. The U.K. Government encourages open standards (e.g. W3C, OGC, INSPIRE) for data services. Traffweb explicitly advertises OGC compliance and support for accessibility (WCAG), suggesting these as design goals.
+Responsibility: We must consider data protection (GDPR) if any personal info is involved (unlikely for suspension bays) and ensure compliance with corporate style/accessibility policies.
+The ICMA article highlights that without automation, processes become a “black hole” for constituents. We should apply this to parking: currently, Merton residents may only get paper permits and must remember suspension dates. An online map and email alerts (as Westminster provides) would greatly improve the citizen experience, aligning with best practices for citizen-centric service delivery.
+%end gpt text

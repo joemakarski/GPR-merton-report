@@ -1,0 +1,50 @@
+\section{Conceptual Architecture (AWS)}
+% gpt text
+We propose a high-level AWS-based architecture to test RQ1. (This is conceptual – not an implementation tutorial, but to ensure feasibility.)
+
+\subsection{Data Ingestion:}
+
+\begin{itemize}
+    \item Alloy API Connector: A service (e.g. AWS Lambda function on a schedule or triggered by an HTTP event) polls the Alloy API for changes in parking bay data. Each response (new/changed bay attributes) is sent as an event. If Alloy supported webhooks, we’d use API Gateway + Lambda to accept pushes; lacking that detail, we assume periodic sync.
+    \item Workflow Forms: A web front-end (could be a serverless app or an Amazon AppFlow integration with Office365/Excel) collects suspension booking data from staff (currently spreadsheets). Submissions are posted to AWS (via API Gateway to a Lambda) as structured events (bay ID, date range, requester, etc.). Each submission is timestamped.
+\end{itemize}
+
+
+\subsection{Processing Layer:}
+
+Each event (Alloy update or booking) is written to a stream or queue (e.g. Amazon Kinesis or SQS) for reliable ordering. A processing Lambda reads from the stream to apply changes to the database.
+Events carry metadata: source (“Alloy” vs “Booking”), timestamp, user ID, etc.
+Data Store (Spatio-Temporal DB):
+
+We recommend Amazon Aurora (PostgreSQL) with PostGIS enabled, or Amazon RDS if needed. This stores:
+Bays table: static info (ID, geometry, type) with history. We can implement temporal versioning using valid\_from/valid\_to columns or the audit trigger approach. Each Alloy event either inserts a new bay row (if new) or appends a new version row.
+
+\begin{itemize}
+    \item Suspensions table: each booking request (with bay ID, start/end, status). This naturally has timestamps and remains append-only (no updates except status changes).
+    \item Audit/Provenance table: logs each change with full metadata (event ID, source, user, time, change type). Alternatively, we embed provenance columns in each table record (e.g. created\_by, created\_at).
+    \item Index on geometry (for map queries) and on time fields. Using a GIS-enabled DB allows spatial queries (e.g. find all bays in a queried area and their current suspension status).
+\end{itemize}
+
+\subsection{Services and APIs:}
+
+
+\begin{itemize}
+    \item Internal Dashboard: Accesses the database to show staff upcoming suspensions, Bay statuses, etc. Could be built with QuickSight or a custom web app.
+    \item Public Map: We would host a static web front-end (e.g. on Amazon S3/CloudFront) using a JS mapping library (Leaflet or Mapbox). It queries a serverless API (API Gateway + Lambda) to fetch current suspension data by bounding box and date range.
+\end{itemize}
+
+The API queries the PostGIS DB for bays whose suspension intervals overlap the selected dates. It should only return data with provenance (e.g. “Updated at ...”).
+We must ensure CORS security and rate limiting, though with limited public usage it’s low risk.
+
+
+\subsection{Incremental Updates:}
+
+The data pipeline ensures that any new Alloy data or booking is quickly (near real-time) pushed into the database. We may use event-driven triggers (Lambda on DB or streams) to update derived tables or caches if needed.
+
+\subsection{Standards and Integration:}
+
+Wherever possible, use open standards: e.g. store geometries in GeoJSON, serve via an OGC API (if feasible) or GeoJSON endpoints. This aligns with [45] (OGC compliance).
+For external use, ensure URLs and data are under an appropriate open license (likely OGL).
+This architecture would be tested with the shopping-parade pilot dataset: a limited set of street geometry or attributes. We’d populate the DB with those bays and simulate booking events to validate the ingestion and querying. It gives a bounded scenario to refine our model (e.g. 10–20 bays, a few test bookings).
+
+% end gpt text
