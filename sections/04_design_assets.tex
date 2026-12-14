@@ -5,7 +5,6 @@ the empathy map, press release, FAQs, and comic strip, plus a short critical ref
 
 \subsection{Press Release}
 
-
 \begin{center}
     \vspace{1em}
     
@@ -31,3 +30,15 @@ Merton ParkFlow solves this by introducing a live bay map. Applicants select bay
 A spokesperson for Merton Council said: \textit{“We have far fewer renegotiations of applications needed since ParkFlow launched, and the map makes it quick to check any clashes that do come up. Our team more time on the cases that genuinely need a person and less time on spreadsheets and old maps”} 
 
 Residents, removal companies, and contractors can explore the interactive bay map and book parking suspensions online at www.merton.gov.uk.  
+
+\subsection{Critical Reflection }
+
+The press release, as part of Amazon's Working Backwards process, helps align clients and developers on a shared narrative before development, reducing ambiguity and scope creep. Because it is written for a general audience, it forces the proposal to be tangible and encourages the team to imagine how stakeholders would describe its value.
+
+However, Value Sensitive Design (VSD) \cite{friedman2019vsd} (check citation source!) asks which stakeholders and values a design takes into account. A press release is written in the organisation's voice and therefore features only satisfied users. This builds in a positivity bias, by presenting ParkFlow as meeting every stakeholder's needs, and does not consider unintended consequences, or legal and ethical constraints. Its quotes are also written by the developer, so they reflect what the developer assumes will please stakeholders rather than what stakeholders want in practice. Pairing the release with a critical exposé of how the system could fail could address this.
+
+VSD distinguishes direct stakeholders, who interact with the system, from indirect stakeholders, who are affected without using it. The release only voices direct, digitally capable ones: an applicant and staff from the back office. Residents without reliable internet access or digital confidence, disabled and elderly residents who rely on blue badge or accessible bays, cyclists affected by cycle-lane changes, and neighbours who lose kerb space during a suspension are not represented. Field engineers are only described but not heard (TODO: amend press release for this?). Their absence means the values of accessibility, fairness, and inclusion are never tested against the design.
+
+Treating ``back-and-forth'' as purely wasteful overlooks how human discretion can catch context that structured forms and rules could miss, such as a resident with a medical need or an unusual access arrangement. Similarly, automatically proposing resolutions improves speed, but can raise the question of accountability: who is responsible when the system's suggestion is wrong, and can an applicant challenge it? Real-time bay maps also raise privacy concerns, since publicly showing active suspensions can reveal when a household is away or moving.
+
+There is no guarantee the solution proposed is technically or legally feasible, e.g. full accuracy of bay data. Vague claims can create more confusion about what will actually be delivered. A VSD approach would investigate these values empirically with stakeholders before development, rather than assuming them in advance.
