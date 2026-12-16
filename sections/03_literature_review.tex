@@ -1,11 +1,34 @@
+%show how to expose GIS data in a temporally sensitive way. we will be adapting those standards for our internal apis for the microservice based system we aim to build. You need to check how much of a theme auditability and historial data is in those standards. If present we can argue that we're using temporal dbs to capture the audit aspects of those standards and the spatial specific stuff by adapting. Hope that makes sense? if not ask.
+
+
 \section{Literature Review \& Technical Scope}
 
-plan:
+We propose a microservice based architecture that ingests GIS data from interal Merton Bay APIs, exisitng fragmented spatial datasets and incoming suspension applications and consolidates them into an auditable database. It exposes bay spatio-temporal data via an internal API that has been constructed drawing influence from outlined open spatio-temporal mobility standards. This data layer will feed into a live map that underpins the client facing application process and an internal dashboard view for staff to manage applications akin to a case management system. 
 
-cds principles - not making an external or trasnfer API but using those ideas when creating internal specification. Allied work.
+We interpreted the engineering of a unified data layer to encapsulate the current MBPO share-point suspension workflow as a temporal data management problem as described in \cite{755613}. Bitemporal databases track valid time, when a fact is valid, and transaction time, when it is current in the database, with our facts being when bays are suspended \cite{755613}.This is crucial for accountability and auditing because this model allows for the council to reconstruct what information was available to the MPBO at a given point in time, even if that information was subsequently amended. Extra caution would need to be exercised if using a standard relational database because updates from our heterogenous data sources, would risk forfeiting this history.   
+
+The underlying parking bay data, be it queried from Merton APIs or held as static datasets, stems from compliance in the D-TRO scheme. This specifies the fields for encoding a TRO, with its own UML classes. We focus on the location specifiers and the validity fields. While we will read from the Alloys API as the authoritative datasource, understanding the upstream data source is helpful for our data modelling. 
+not making an external or transfer API but using those ideas when creating internal specification. The events API doesn't really apply, only the Curbs API because this defines physical zones and regulatory status while the former models real time events. CDS itself draws inspiration from curbLR. Allied work.
+
+Wu et al considers provenance of data from different provider, prioviding a conceptual basis for understanding how our
+
+Insert some work on consolidation of heterogenous geospatialtemporal data.
+
+Much of the surveyed literature seems to focus on the unique identification (keying with USPRN and USBN), entity resolution from heterogenous sources (geo-er with ML) of geospatial data and less on the operationalisation or reconciliation of said data. We focus on the downstream processing of this data specifically for managing suspension business logic and the presentation of this information. That and conflict resolution.
+
+% TEMPORAL / AUDIT / PROV
+
+A key aspect of this system will be data provenance, since we have a system where the geospatial data is being updated overtime and activity on the system must be retained in some form for auditability. 
+The standards discussed already capture temporal semantics to some extent. D-TRO provides timestamps for events such as a regulation being published, but does not provide a way for historical records to be determined. The CDS Curb specification allows previous policies on a curb space to be captured, but does not capture a historical trail of the underlying GIS data for the space features e.g. its geometry. CurbLR aims to encode the active status of regulations active at a curb space
+
+%%%%%%%%
 
 
+"Bitemporal and event-based data models. Foundational GIS literature (e.g., works on Spatiotemporal Information Systems and ISO 19108 temporal schemas) defines how spatial databases track both valid time (when an asset was physically installed, modified, or decommissioned) and transaction time (when the record was logged), ensuring historical auditability" ai summary. Says that the separation of static data (in this geospatial) and the dynamic layer (suspension application bay status) is a known patterm \find a paper to cite for this... 
 
+parkIQ - 6 layer acrhitecture to consolidate parking geometries and input sensing to predict available aprking spaces. Layes 2-4 are relevant, but don't apply directly to suspensions. Real time data ingestion and predictive model are beyond scope of Parkflow. Established research area. Our contribution lies in drawing from and implementing the data standards outlined in these peer works in the specific Merton parking asset context. They priamrily focus on the abstract standards, and interoperability but lack an approach to imcoroprtoate, evlauate or implement.
+
+Will use temporal database for versioning (find paper on use of temporal db for this purpose.)
 
 At present, the main sources of suspension data exist as:
 
