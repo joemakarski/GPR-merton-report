@@ -1,0 +1,960 @@
+\section{Alloy/Technical Stakeholder Meeting Transcript}
+\label{app:technical-transcript}
+
+\textit{All names have been anonymised to preserve confidentiality.} 
+
+\ 
+
+[Onyx\_A] 0:03 
+
+Okay, great. So thank you for your time this morning, everyone. I'll just jump right into it. So just as before we start with our questions to [Technical\_A], kind of where we are at the moment. Okay, a lot of information here, but this is just sort of everything here. Oh, has this shown up, by the way? 
+
+[Parking\_C] 0:04 
+
+Yeah. 
+
+Yeah. 
+
+[Onyx\_A] 0:26 
+
+Yeah, cool. So we are planning to build kind of a dashboard surface for the parking team at Merton for suspension specifically. This is kind of everything we plan to build on AWS. And today's intention is just to clarify our understanding of how we can interface. 
+
+with the kind of central Merton Alloy API, how we can query it and that kind of stuff. So that's where we are. In terms of getting started, I guess our first question to you, [Technical\_A], is the actual migration that you're undertaking at the moment in terms of consolidating GIS data into Alloy, how far has that 
+
+migration progressed. No. 
+
+[Technical\_A] 1:08 
+
+I'm not the right person for that. All right, so we have basically a separate project going on, because team anyway, and which basically working on this migration at the moment with the GS data. And I believe [Parking\_A] is not at all. 
+
+[Onyx\_A] 1:16 
+
+Okay. 
+
+Mhm. 
+
+[Technical\_A] 1:26 
+
+A chat with the... 
+
+Ohh my goodness, I forgot the name of the person after this meeting, anyway, and the name of the people, anyway, who's basically working on an API, and basically you... 
+
+[Onyx\_A] 1:37 
+
+Okay. 
+
+[Parking\_A] 1:38 
+
+Is it [External\_X]? Is it [External\_X]? 
+
+[Technical\_A] 1:40 
+
+I, yeah, I know [External\_X] and you know, in his team, there are two people, [External\_Y] and [External\_Z]. Okay, so I heard about it anyway, they are currently working on this, basically migrating all the Alloy data anyway, but I think it's very premature right now. It's very, very premature anyway, because at the moment we don't know what Alloy can provide and stuff like that or not. 
+
+[Parking\_A] 1:47 
+
+Oh, okay, okay, yeah. 
+
+[Onyx\_A] 1:54 
+
+Okay. 
+
+[Parking\_A] 1:54 
+
+Okay. 
+
+[Technical\_A] 2:01 
+
+Yeah, please, and just try to have a background anyway. So, sorry, [Onyx\_A], do we know why we are at the moment looking at the API capability for the Alloy for the suspension? Yeah, I just don't have a background anyway, so you can just give me like a briefly up to date anyway, so that I understand. 
+
+[Onyx\_A] 2:15 
+
+Yeah. 
+
+Yeah, no problem. So our understanding is that at present, Merton does have some element of GIS data internally, but that's separated between several different systems, with the current project, as you mentioned, [Technical\_A], being to migrate all of that to Alloy, and that would expose an API that different Merton systems could query. 
+
+[Technical\_A] 2:24 
+
+Yeah. 
+
+It. 
+
+Is. 
+
+Yeah. 
+
+[Onyx\_A] 2:42 
+
+So from the suspension point of view, at present, team members are working off of a kind of outdated PDF maps of the bays, that, and then also kind of triaging with other resources like Google Maps and open source. So what we were hoping to offer them 
+
+[Technical\_A] 2:51 
+
+Yeah. 
+
+Yeah, so like when you're checking on the online, have you checked like view evidence? 
+
+[Onyx\_A] 2:59 
+
+I'm sorry, did you mean? 
+
+[Parking\_C] 3:00 
+
+Sorry, [Technical\_A], have you got someone in a meeting room with you? There's lots of... 
+
+[Technical\_A] 3:02 
+
+Yeah, and I'm in the office right now. Anyways, somebody's on a busy asking for public call. Yeah, so when you click on the evidence, like on the left-hand side, do your best, guys, if you can hear it anyway. If you don't, let me know, I will go to the other office and try. 
+
+[Parking\_C] 3:07 
+
+All right, it's just that it's quite hard, it's quite difficult to hear. 
+
+[Onyx\_A] 3:07 
+
+I see. 
+
+Right, yeah, so I thought... 
+
+[Parking\_C] 3:16 
+
+I think you might need to. 
+
+[Parking\_A] 3:16 
+
+[Technical\_A], maybe you can mute your mic. 
+
+[Technical\_A] 3:18 
+
+Okay, can you give me a PCM number? 
+
+[Onyx\_B] 3:19 
+
+Yeah. 
+
+[Onyx\_A] 3:21 
+
+Okay, yeah, that makes sense. I thought that was you talking, [Technical\_A]. Where was I? Yeah, so at present, the... I think we've... 
+
+[Onyx\_B] 3:24 
+
+Mhm. 
+
+[Technical\_A] 3:31 
+
+[External\_Y]. 
+
+[Onyx\_A] 3:32 
+
+Yeah. Oh, thank you. Yeah, so at present, teams are triaging between kind of out-of-date maps, potentially, and Google Maps and other open resources. So... 
+
+What we're planning to do is to offer the centralized dashboard and obviously to build all of that out so suspension data with 
+
+Kind of the... 
+
+through existing parking assets, we obviously need the authoritative data and that be from like Alloy. That's our understanding of the state of play. Does that kind of clear things up or do you have any other questions before we continue? Oh, sorry, [Technical\_A], I can't hear you. 
+
+[Parking\_C] 4:08 
+
+You're on mute, [Technical\_A]. 
+
+[Onyx\_A] 4:11 
+
+I think you might be muted. 
+
+[Parking\_C] 4:22 
+
+No, I can't hear you. 
+
+[Onyx\_A] 4:22 
+
+No, we can't hear you. 
+
+We can see your video as in your speaking, but it's possible you've maybe disconnected your microphone. 
+
+[Parking\_C] 4:43 
+
+Oh, okay, I think he's leaving and coming back. 
+
+[Onyx\_A] 4:44 
+
+I think he's rejoining. 
+
+To be fair with teams, that's often the go-to, isn't it? 
+
+[Parking\_C] 4:48 
+
+Yeah. 
+
+They even come back and then it all works. 
+
+[Onyx\_A] 4:53 
+
+Okay, let's see. One, two, three. 
+
+[Parking\_C] 5:02 
+
+Hi, [Technical\_A]. 
+
+[Technical\_A] 5:10 
+
+Can you hear me now? 
+
+[Onyx\_A] 5:12 
+
+Yeah, we can. Excellent. 
+
+[Parking\_A] 5:12 
+
+Yeah. 
+
+[Technical\_A] 5:13 
+
+Oh, my headphone, man. Sorry. Yeah, so please, please go ahead here. 
+
+[Onyx\_A] 5:15 
+
+Not a problem. 
+
+[Parking\_C] 5:15 
+
+Anh. 
+
+[Onyx\_A] 5:17 
+
+Yeah, so that kind of, that's our understanding of where things stand with regards to what we could potentially do with Alloy. Do you have any other questions before we continue? 
+
+[Technical\_A] 5:26 
+
+So, we're talking about like a mapping. I know, basically, we're not looking at isolated environment anyway. I couldn't really understand. Basically, we're not just covering 1 suspension. We're trying to cover up background behind the Alloy also, which I understand anyway. So, the mapping basically for suspension, and at the moment, the council is going through basically DTRO. 
+
+[Onyx\_A] 5:32 
+
+Mhm. 
+
+Mm-hmm. 
+
+[Technical\_A] 5:45 
+
+and with digital traffic orders. And the council is basically quite a valuable project they're currently working on, and which basically plan is to be delivered by 2027. And what will happen with this project anyway, they are trying to map out every single bay in a borough. They're going to go to the borough anyway, they're going to map up every single area. 
+
+[Onyx\_A] 5:48 
+
+Mhm. 
+
+Okay. 
+
+Mm. 
+
+[Technical\_A] 6:06 
+
+and which will basically give us a proper mapping where the customer is asking for the suspension. And I think that will give a lot clearer data. The data currently we hold somewhere in the system anyway. So let's take an example anyway. I go to the PDF document, it's a static document. 
+
+[Onyx\_A] 6:11 
+
+Mhm. 
+
+Correct. 
+
+[Technical\_A] 6:26 
+
+So if I apply for the suspension, so I have to select the address anyway. I can't select the address as a PDF document. I can't do anything with it. Okay. If I use Alloy, if I use the Google Maps, I can use the platform anyway, but then there's a cost element involved to it anyway, because we had to go to the Google API cost for that one. That's separate the discussion. Then we have basically the third environment is which is GIS. 
+
+[Onyx\_A] 6:36 
+
+Mhm. 
+
+[Technical\_A] 6:46 
+
+We can use a GIS layer, which is brilliant right now because our team managed really well. And I would love to use that layer because I trust that layer more than anything else because this is something we as a council publish. No, it's not internally. We as a council has a responsibility to publish the data to the basically OS maps anyway. So it's basically a strategy requirement for us as authority to be responsible to publish the data. 
+
+[Onyx\_A] 6:55 
+
+Internal. 
+
+I see. 
+
+I see. 
+
+[Technical\_A] 7:08 
+
+Or every every basically every time we add a new address in the borrow, let's take an example of where they have a new property came up, like maybe tomorrow there's a new property is coming, so I have basically responsibility to publish that address to the OS maps, so the people have a postal address attached to it, let's say 85 calling withdrawed, so that address attached to the property, and even the only the data I have. 
+
+[Onyx\_A] 7:15 
+
+Mhm. 
+
+[Technical\_A] 7:27 
+
+is council holder data. Nobody else can have the data anyway. So when the council have a data, they normally publish the data outside to the public environment, which they have the responsibility toward publishing the data anyway. Now the thing is that, because I trust the data, and I know the team is trusted, basically manage the data, and we basically our team are also been gold standard award and with the receipt anyway, so I'm hoping our data is most accurate. 
+
+If we use that data, so I'm not sure where the alloy is going to come from there. 
+
+Because if we have those data anywhere, because we already have a mapping layer, if you use that layer, which already have an API, which already have a web service running anyway, so if you can link that one to our maps, so we basically have a bigger list where the customer can click on the property because we have maps, GIS maps, which is on a property level. So you can click on a map. 
+
+[Onyx\_A] 7:57 
+
+Mhm. 
+
+[Technical\_A] 8:14 
+
+And just say, select the customer, select their map address, or like, you know, like a picture, and it will assign to them anyway. That's my understanding anyway, but I'm struggling to understand Alloy in there, because I know Alloy, we can raise the orders. 
+
+[Onyx\_A] 8:25 
+
+I understand what... 
+
+Sorry, I understand what you mean, because our sort of understanding was, let me get the counterpart one. So I'm not sure how clear this is. From what we've understood, you have access to the GIS data, which is all fragmented, and you're currently, as you mentioned, in the process of consolidating all that and making it available. So just for context, 
+
+On the left hand side, this is a map that Westminster Borough offers, and it's quite similar to what you just described, which is also what we as the student developers are looking to produce for Merton, where essentially you have obviously all the properties and this is just a map you can zoom in and out of. And each of the bays at the GIS level are being 
+
+pulled from somewhere and presented as a map, which is sort of part of the suspension application process. So in our kind of prior conversations with the parking team and with [Parking\_A], we understood that the migration that you were talking about was actually migrating all of it to an Alloy API. But are you saying that actually you already have... 
+
+kind of data in Alloy's API in Europe, consolidating that elsewhere, that's what the 2027 deadline is. 
+
+[Technical\_A] 9:33 
+
+Okay, it's not a lot, it's Epiway. So it's not Epiway. We're looking at different basically suppliers currently. So it could be Epiway, it could be other supplier anyway. There are number of suppliers in the market who normally do this work for the councils anyway. It's called digital TROs. And digital TROs basically also, because this company, you're talking about the Westminster. 
+
+[Onyx\_A] 9:41 
+
+Mhm. 
+
+I see. 
+
+I see. 
+
+[Technical\_A] 10:03 
+
+job is basically making sure over there every bay, so you know like when you park the car outside the property anyway, like these are white line bays anyway, so what they normally do over there, every bay has basically a TRO. So digital TMO, you have to have a TMO for the whole Rd. Within a Rd. there's a base, then you need a base for that one over there. So the problem is that one over there, these EPWA people and third party people, they normally provide all this data. 
+
+[Onyx\_A] 10:09 
+
+Yeah. 
+
+Mhm. 
+
+[Technical\_A] 10:25 
+
+Which is brilliant, it works fine. OK, and what normally happened with these people? 
+
+We into that one, you will see property like in a map. We hold the data and the layer, so when the customer can zoom in and move around and can click on the data also, so we have that level data, and we're gonna provide the same data to this FPV or third party companies and whoever gonna win the contract anyway, so yeah. 
+
+[Onyx\_A] 10:48 
+
+I see. 
+
+I see, so to clarify before you continue, sorry, so that actual third party that you're going to use hasn't been decided on yet. 
+
+[Technical\_A] 11:00 
+
+Not yet. 
+
+[Onyx\_A] 11:01 
+
+Okay. 
+
+[Technical\_A] 11:01 
+
+Okay, it will be like October 27th. 
+
+[Onyx\_A] 11:03 
+
+Okay, so that does complicate things for us because our prior understanding, which, but thank you for clarifying, was that essentially it existed on Alloy and other sources and was being all consolidated into Alloy. But just to clarify, that was incorrect. It's actually being moved from Alloy to this potential third party, which you will, which has to be decided basically. 
+
+[Technical\_A] 11:23 
+
+Look, Alloy, we're still using Alloy. It's a completely different environment anyway. So Alloy is based, we have a tool anyway in Merton anyway, so which we normally raise the orders. So let's take an example, if we have a sign here, missing sign anyway. So we normally click on a map, there's a map over there, Alloy, we click on that one over there, and basically they say, I have a sign missing over there. Could you please install the sign for the enforcement sign? 
+
+[Onyx\_A] 11:27 
+
+Yeah. 
+
+[Technical\_A] 11:43 
+
+Could be anything. It's not limited to science. It could be anything anywhere. So Alloy is a separate platform. OK. And at the moment, as for my understanding over there, but again, after this discussion, please, [Parking\_A], if you can have a basically Bance and Fazim on board anyway. And I don't think Alloy is fully integrated with the GIS mapping at the moment. 
+
+[Onyx\_A] 11:48 
+
+Okay. 
+
+[Technical\_A] 12:03 
+
+Because a complete third party supplies anywhere, so [Parking\_A] basically will work with the team, basically Ben Say and host the team, so they basically manage over GIS layer anyway, so they are the right person to have this whole information about lawyers if they are integrated with the lawyers or not. My understanding is that, so far, we don't have integration with the lawyers. 
+
+[Parking\_A] 12:11 
+
+It. 
+
+[Technical\_A] 12:22 
+
+on that level. 
+
+[Onyx\_A] 12:24 
+
+Okay, that is quite interesting to hear. Sorry. Okay. 
+
+[Technical\_A] 12:25 
+
+Yeah, but don't remove it, keep it, don't remove it, because once you have a confirmation from [External\_Y] or basically [External\_X], then they will be better understanding from that. 
+
+[Onyx\_A] 12:34 
+
+Mhm. 
+
+Okay, because to clarify, [Parking\_A] did kindly put us in touch with some of the GIS team. I think it was a week and a half ago. I believe with the gentleman you're talking about, Ben saying code. Yeah, and they mentioned that they are doing, so our kind of current understanding of what we're presenting to you here was from them. You see, I suppose from the student dev point of view, what we're sort of most 
+
+[Parking\_A] 12:44 
+
+Yeah, [External\_Y]. 
+
+[Onyx\_A] 12:58 
+
+keen to understand, I guess, going forward, especially if a lot of this is yet to be determined, is, because as you say, we would rely on sort of the internal, or the way we're kind of scaffolding this project, is the authoritative bay information that you've been talking about, [Technical\_A], that's sort of the core dependency. 
+
+that we have. And everything that we're looking to build is on top of that. So kind of the operational state of all of that. So I guess one thing that would be quite helpful to consider is with any external, obviously I suppose the kind of the format that the external provider provides, it's all going to be based on whoever you pick, isn't it, in the end? 
+
+[Technical\_A] 13:19 
+
+Let me just... 
+
+Anh. 
+
+You're right, exactly. 
+
+[Onyx\_A] 13:36 
+
+So, okay. 
+
+[Technical\_A] 13:37 
+
+We are asking the right question to them anyway, so my requirement is that one over there, every supplier should be providing a JSON file, so JSON format anyway for the API. So, so far, the two suppliers we had basically a soft marketing and they both meet the requirement anyway, so they are happy to meet to, if you basically say over there, you know what has... 
+
+[Onyx\_A] 13:45 
+
+Okay. 
+
+Mhm. 
+
+[Technical\_A] 13:56 
+
+we want to have some kind of API. So whoever going to win the contract, they will have an API anyway because this is our core requirement part of the specification anyway. It's not limited to this project anyway, it's quite a bigger picture anyway because we have AMPR cameras in a bottle. We have enforcement systems anyway, they all rely on basically this moving forward with this tool and whoever we're going to pick. 
+
+[Onyx\_A] 13:57 
+
+Exactly. 
+
+[Technical\_A] 14:15 
+
+So yeah, they will be a basically core responsibility for them to provide the API. So you will have some, but I'm sure you don't want to wait till the whole year anyway until we win the contract because you don't know what's going to happen in 12 months time. 
+
+[Onyx\_A] 14:26 
+
+Exactly, and project time frame, we're looking to... I'm sorry, [Parking\_A], you wanted to add something? 
+
+[Parking\_A] 14:27 
+
+Yeah. 
+
+Yes, I'm just, yeah, I'm just wondering whether... 
+
+for your prototype, it might be worth just getting some of the shopping, parking bay data from GIS and utilize that. And that's one aspect. And the second thing is maybe, I don't know if you had a chance for [Parking\_C] or someone to go through and some of the stuff that [Technical\_A] mentioned around 
+
+[Onyx\_A] 14:42 
+
+Mhm. 
+
+[Parking\_A] 14:56 
+
+you know, if someone selects a bay and pays the process, like the back office process, what they use the Alloy for. I don't know if you had a chance to. 
+
+[Onyx\_A] 15:09 
+
+I think [Parking\_B]'s touched on it in brief, but I don't think we've kind of had someone sit us through it over like a 10 minute call or something and show us. So maybe at some point that would be helpful. 
+
+[Parking\_A] 15:11 
+
+Yeah. 
+
+Yeah, I think that might be useful to see what the back-end process is. 
+
+[Parking\_C] 15:19 
+
+So the actual application process? Yeah, so as it stands, there is no selection of bays or anything like that. The customer doesn't have any interaction with any type of bay. It's just an e-form. 
+
+[Parking\_A] 15:22 
+
+Yeah. 
+
+OK, and. 
+
+[Onyx\_A] 15:35 
+
+Okay. 
+
+[Parking\_C] 15:35 
+
+So up until this point, obviously, you know what [Technical\_A]'s just brought in is something in the future. It's not something that's happening at the moment, which is why, to be honest, I actually didn't even know that that work was going on. So it's news to me as well. So yeah, I mean, as it is at the moment, the process is exactly what we've said. 
+
+up till now in the fact that they don't go into any kind of map and select anything. They just basically tell us what they want. We receive the application and then we do the verification ourselves. 
+
+[Parking\_A] 16:09 
+
+Yeah, so... 
+
+[Onyx\_A] 16:09 
+
+Okay. 
+
+[Technical\_A] 16:09 
+
+Let me run, let me run pass on a high level, and I hope I hope it makes sense, guys. All right, and okay, so what normally happened now? Okay, so at the moment, and [Parking\_C] and basically her team, basically customer normally apply for the application, fill the form, it's like a it's a dumb form and maybe it's like a e-form anyway, it doesn't make sense. When I say dumb form, it's a very selling is low anyway, it's not, it has a little bit backend. 
+
+[Onyx\_A] 16:24 
+
+Mhm. 
+
+Exactly, free text. 
+
+[Technical\_A] 16:32 
+
+payment system anyway, which links to a payment provider. Similar, like, there we go, that's the one. So the customer fills the form, they normally put a manually address over there, you know, like a location of suspension, 10 Kenley Road, they normally put that one in there, they put manually the MP1 zone, everything's manual anyway. When we talk about all this data, all this data, we normally hold in GIS system already, every single thing there. 
+
+So everybody who's going to live in a borrow, they live in a borrow to apply for the suspension, or it could be outsider, but they will know the address anyway, because whoever applies for suspension, they have to live in a borrow, or they have to be within a borrow anyway. So when they apply for the borrow, there is every single data is coming here, which already in a GS layer, and which [External\_Y] and every. 
+
+And GS layer mean, there is other basic team over there, it's called local gazeteer team, which is basically [External\_W], okay? And [Parking\_A] can get in touch with that, [External\_W], sorry, he has a proper data set. So basically have address and every single property. So when you press a continue, what only happen in the next stages anyway, it takes us to the payment provider page. 
+
+[Onyx\_A] 17:18 
+
+Mhm. 
+
+Okay. 
+
+[Technical\_A] 17:33 
+
+Which is Adelante, which is all SmartPay. OK, and then we have basically a data sharing agreement with them as a council. Like, we basically gonna transfer this data to your application over there. Are you happy for us to take it? They have they have a proper API set up for us anyway. You can utilize anytime that API, as long as basically... 
+
+They don't have a problem for us to utilize the API. Once you link to the API, then the customer will make a payment online. Then we get a notification over there. Somebody, like, you know, basically [Parking\_C] and the team normally get the notification in their mailbox. Somebody have applied for the suspension or single yellow waiver line anyway. So that's the journey currently we have. The customer doesn't have a selection anywhere. So what I'm hoping. 
+
+When last time I had a chat, maybe a month ago or something, there's a map, okay? So when the customer, they see the first thing normally happened in the mid, there's a page there. And whatever you think is a GUI has to be there, that's brilliant. Whatever you think is a UX need to be there. But there has to be map. There's no free floating button in there. So somebody has to click on a map, which we already have a GIS layer. 
+
+Okay, we are full GIS layer. If you can click on the address, we can't at the moment do it because we have a limitation because there's no base in there. So over suspension works on a bay level, not on a property level. So we have to show which bay you need to do it, outside which property you need to bay anyway. So at the moment there's no layer. Okay, but I'm hoping... 
+
+If you can find a way to, while we're waiting for these third party suppliers to be nominated, can we draw something in a line with the GIS layer we have, which we know 100\% correct? If we can draw, the customer can draw or select it, you know, like a like a like a like a selection anyway, okay, they can select it and they say this is the BI have. 
+
+[Onyx\_A] 18:58 
+
+Mhm. 
+
+Mhm. 
+
+Yeah, like what Westminster are doing. 
+
+[Technical\_A] 19:12 
+
+And then on that bay level, we just say over there 45 property to 49 property, customer applying for it anyway, fill the form automatically every single thing and let the customer correct it over there if something is wrong. Then press continue, make a payment over there, then take us to the payment provider. So the whole journey they have to put manually over there, just take it away from there. 
+
+[Onyx\_A] 19:31 
+
+That what you've summarized, [Technical\_A], is exactly what we're looking to implement. And I think, obviously, Onyx in particular, jump in if you feel like I'm speaking here, but from what it sounds like, the current migration that you're talking about is just too far in the line for us to possibly kind of model integrating with. So is your suggestion kind of 
+
+[Technical\_A] 19:40 
+
+No, you're not. 
+
+[Parking\_A] 19:45 
+
+Din. 
+
+[Onyx\_A] 19:52 
+
+So having understood what we're proposing and looking to deliver over kind of the next six months to try our best to integrate with what currently exists. So kind of as [Parking\_A] mentioned, there is some shopping parade and bay data that exists and what the GIS team at present exposes and then just kind of build our system 
+
+around that, rather than hinging on anything. I mean, you did mention that whatever provider you do settle on. Sorry, [Parking\_A] go on. 
+
+[Parking\_A] 20:14 
+
+Yeah. 
+
+That, yeah, so that's one option. That's one option. Another thing I think, just thinking from what [Technical\_A] said, is can we give an option to the residents using Google Map, taking them from the application form to a Google Map to highlight where 
+
+Which way they want? 
+
+and we received that information because obviously our back office colleagues use the Google Map as well to check whether this bay is available or not or the status of the bay. So this is just to give the applicant an idea which bay they're selecting. So when it gets to the back end, 
+
+They know which the which one, or it would that complicate. 
+
+[Onyx\_A] 21:02 
+
+I hear what you are saying, but... 
+
+[Technical\_A] 21:02 
+
+I'm sorry guys, I'm going to jump in there just to help out anyway. So basically we are on the same echo page, okay? So [Parking\_A], you know that's really great with the Google Map. I'm trying to avoid the Google Map here. The reason for the Google Map anyway, because Google Map is not fully up to date all the time, especially it's always two years or two years later and it depends on the location also. Some of them you can't really go. 
+
+[Onyx\_A] 21:04 
+
+Sorry, go. 
+
+[Parking\_A] 21:06 
+
+Mhm. 
+
+Yeah. 
+
+Okay. 
+
+[Onyx\_A] 21:17 
+
+Mm. 
+
+[Technical\_A] 21:21 
+
+because Google itself has a data agreement anyway with a resident. If the residents say, my address doesn't have to be available, then you can't really go to the property. So that stops anyway. GIS layer, basically, it doesn't have a bay level. So that's a problem we know we are going to have a problem anyway. But the beauty of the GIS layer anyway, we can draw the line. 
+
+[Parking\_A] 21:25 
+
+Yeah. 
+
+[Onyx\_A] 21:28 
+
+Mm. 
+
+[Technical\_A] 21:41 
+
+outside the property, we should automatically say from the property here, we need these many properties, these many base, because the property is basically going to be that. The property is going to be one, two, three, or one, three, 5, 7, and nine, whatever. So that basically GIS layer will have data to show where the. 
+
+what, how many selection you selected anyway. Problem is that whenever there is no bay level information, we as a constant authority hold that information until we go to the procurement proxy which we currently doing. 
+
+[Parking\_A] 22:06 
+
+Yeah. 
+
+[Technical\_A] 22:12 
+
+So, yeah, sorry, here. 
+
+[Parking\_A] 22:12 
+
+Select. 
+
+Yeah, so I suppose the option is to explore what we discussed earlier in terms of what GIS have and work through that and addition to what [Technical\_A] mentioned is the possibility of giving the applicant the option to choose from the GIS map where they think. 
+
+The bees. 
+
+[Onyx\_A] 22:38 
+
+Yeah, that sounds about right. I think, okay, so since the kind of Alloy questioning framing has sort of been, well, we clarified it, I think, is the word to use. I think the only other things we could probably ask you, [Technical\_A], are just at present, what's the state of 
+
+[Parking\_A] 22:50 
+
+Yeah. 
+
+[Onyx\_A] 22:55 
+
+with, so what can be queried at present? What do you currently hold? Just so, because as Julie mentioned, we're probably going to have to go and have a rethink of our approach with what internal Merton data we interface with. So yeah, I think it's probably just best to open to you, Hasan, about what at present is available for us to. 
+
+query with regards to bay information because you've touched on obviously what the GIS team hold. But I guess if you have any other thoughts from your point of view. 
+
+[Technical\_A] 23:21 
+
+Hey, if we can, I would really want to bring in a call anyway, and you know, if we can basically, I know guys, we, it's not a good time anyway during the Christmas time, and it may be worth catching up maybe the first week of January, and you know, I'm not sure it's worth bringing and [External\_W]. 
+
+[Onyx\_A] 23:25 
+
+Mhm. 
+
+[Technical\_A] 23:40 
+
+on the call also, because I really want to see over there with lawyers, they mentioned over there what work they're doing. They might be doing a side by side work with something else going on also. So I just want to make sure over there, [Onyx\_A] and the team doesn't miss anything with what we already have data and we just stuck this doesn't make sense. So maybe bringing the [External\_W] and [External\_Y] in the call anyway on the first week of next month anyway, then definitely that's going to help out. 
+
+[Parking\_A] 23:55 
+
+Yeah. 
+
+[Technical\_A] 24:03 
+
+But at the moment, and I don't see any issues anywhere, but apart from that thing, basically, we are struggling to basically have a bay level data, which I know the traffic over traffic and hardware team basically is a core contract is there, which is normally going ahead, but it's not gonna happen this year. I know that it's not gonna happen next six months, because I think about the way that things are going on. 
+
+[Onyx\_A] 24:11 
+
+Mm. 
+
+[Parking\_A] 24:17 
+
+Yeah. 
+
+[Technical\_A] 24:23 
+
+by definitely going to happen in 2027. 
+
+I guess, because that's a sorry. 
+
+[Parking\_A] 24:26 
+
+Yeah, definitely. So the team already had a catch up with [External\_Y] and the team, his team, [GIS\_A] and someone else's, I think maybe. And basically, essentially what [External\_Y] said is that they're working through and there is that dependency on the tutor project. So what they said was they have updated 
+
+So they're updating like zone by zone when they get the information around the bay availability. But what they have information that they can share with us is the shopping parades base. They've updated of that. So we could use that as a prototype. So I think maybe 
+
+[Technical\_A] 25:04 
+
+That's brilliant. 
+
+[Parking\_A] 25:06 
+
+I'm happy to schedule another session with [Technical\_A] and [External\_Y], but I'm thinking maybe as a prototype, focus on the base that are available and then show when we have the digital as the digital project progresses. So what the GIS team will do, 
+
+[Onyx\_A] 25:17 
+
+Mhm. 
+
+[Parking\_A] 25:26 
+
+Once one of the zones is available, then update it, yeah, so we can link it and scale it from zone one to zone 2 as and when they're available. That's the kind of only one of the approach that we could possibly take. 
+
+[Onyx\_A] 25:34 
+
+I see. 
+
+[Technical\_A] 25:36 
+
+Agree, yeah. 
+
+[Onyx\_A] 25:42 
+
+Yeah, do you know what, do you know? I think having heard [Technical\_A]'s clarification, I think the kind of compromise you've outlined, I think is probably the best thing for us going forward. But I think with that said, obviously, [Onyx\_C], [Onyx\_B], jump in if you feel the need to. I don't feel like the rest of our questioning, sorry, is kind of applicable. 
+
+[Parking\_A] 25:45 
+
+I mean. 
+
+[Technical\_A] 25:45 
+
+The. 
+
+[Parking\_A] 25:50 
+
+Mm. 
+
+[Onyx\_A] 26:02 
+
+based off what we now know. But yeah, I think. 
+
+[Parking\_A] 26:05 
+
+The other thing I would add is, obviously, this is the detail project is the long project, you know, it's not going to be like you're looking at December 2027, if not even longer. So in the meantime, if we can revamp the e-form and 
+
+[Technical\_A] 26:13 
+
+Stop missing. 
+
+[Onyx\_A] 26:13 
+
+Yeah. 
+
+[Parking\_A] 26:25 
+
+the way it connects into the dashboard and have some like dashboard performance available for the back office to improve the way they work, enhance their, that would be really handy. 
+
+[Technical\_A] 26:26 
+
+No. 
+
+[Onyx\_A] 26:28 
+
+Mm. 
+
+Okay, got it. Excellent. I think with all that said, then that's pretty much everything we'd like to ask you. So thank you all for your time this morning. We have a report to write with what we've just found out. So thank you. 
+
+[Technical\_A] 26:54 
+
+Give us a nice little application, give us a nice application, anyway, alright, yeah. 
+
+[Parking\_A] 26:55 
+
+Bring us on. 
+
+[Onyx\_A] 26:58 
+
+Yeah. 
+
+[Parking\_A] 26:59 
+
+What I'll do then, I'll arrange a meeting with [External\_Y] and the team again in the first week of January so that you guys can discuss directly with them how to take that data prototype date for your prototype, the shopping parade data and run with that. 
+
+[Onyx\_A] 27:16 
+
+Excellent. Oh, I guess so before we let everyone go, [Parking\_A], if you don't mind, there's something I'd like to ask you on the call for while we have you. 
+
+[Parking\_A] 27:18 
+
+Yeah, OK. 
+
+Okay, yeah. 
+
+[Parking\_C] 27:24 
+
+Yeah, sorry, can I just add in as well? I don't want you guys to feel disheartened by what you've just heard, because even just the dashboard element of it will have such a huge benefit for us. And, you know, being able to report on that data and stuff as well. So, yeah, I don't need to sort of feel a bit flat after that. 
+
+[Technical\_A] 27:24 
+
+Thank you, this is [Onyx\_A]. Sorry. 
+
+[Parking\_A] 27:40 
+
+And bitten. 
+
+Absolutely, and being able to get away from the Excel spreadsheet that you're working from now. 
+
+[Parking\_C] 27:44 
+
+Yeah. 
+
+[Onyx\_A] 27:46 
+
+Mm. 
+
+[Parking\_C] 27:46 
+
+Yeah, it will be, like, it really will be so helpful for us. So, you know, whatever improvements we can make, you know, don't just, please don't feel like it's kind of fallen a bit flat now because it really will make a difference for us in the back office. 
+
+[Onyx\_B] 27:47 
+
+Mm. 
+
+[Onyx\_A] 28:00 
+
+Awesome. Thank you as always. 
+
+[Parking\_C] 28:00 
+
+All right. Thanks guys. Have a lovely break. 
+
+[Onyx\_A] 28:03 
+
+Excellent. Thank you, [Parking\_C]. Thank you, [Technical\_A]. 
+
+[Parking\_A] 28:03 
+
+Thank you. Bye bye bye. 
+
+[Parking\_C] 28:04 
+
+Bye. 
+
+[Parking\_A] 28:05 
+
+Can I? 
+
+[Onyx\_B] 28:06 
+
+Thank you. 
+
+[Onyx\_A] 28:08 
+
+Okay, I guess, [Parking\_C], just before I let you go, I dropped you an e-mail, I think, on the late Thursday, Friday, just about some of the stuff we talked about today. If you could just have a look at that whenever you're free, that'd be great. Thank you. 
+
+[Parking\_A] 28:09 
+
+And. 
+
+Okay. 
+
+Okay, I must have missed that one. I'll have a look definitely. All right, then. Cool. 
+
+[Onyx\_A] 28:23 
+
+Okay. Awesome. Thank you for all your help, [Parking\_A]. And I guess since we probably won't see you over the winter period, we wish you a restful break. 
+
+[Parking\_A] 28:26 
+
+Never listening. 
+
+No, yeah, Friday is my last day. So you guys have a lovely break as well. And then we'll catch up in the new year. When are you back in the new year? 
+
+[Onyx\_A] 28:37 
+
+Oh, that's a good question. Chaps, when does the exam season finish? I think the second week of January, something like that. 
+
+[Parking\_A] 28:39 
+
+But. 
+
+[Onyx\_C] 28:41 
+
+I think, I think I think the last day of the exams is 22nd, the official end date, I think so, yeah, for exam season, yeah. 
+
+[Parking\_A] 28:42 
+
+Oh. 
+
+[Onyx\_A] 28:45 
+
+Oh, is it? Oh, right. Yeah, you did mention it's later this year, isn't it? 
+
+[Onyx\_B] 28:46 
+
+Mm. 
+
+[Onyx\_C] 28:49 
+
+It's a bit late here. 
+
+[Onyx\_B] 28:50 
+
+Mm. 
+
+[Parking\_A] 28:51 
+
+Okay is. 
+
+[Onyx\_A] 28:51 
+
+Although, [Parking\_C], just don't worry about the Merton timing, because since our exams, I understand, are like second week agenda, we can make time around them, because that is something we will happily make time for. 
+
+[Onyx\_C] 28:58 
+
+Mhm. 
+
+[Onyx\_B] 28:59 
+
+Mm. 
+
+[Parking\_A] 28:59 
+
+OK, so shall I schedule it for six then if all the Merton colleagues are back? Six or 13? Yep, OK. 
+
+[Onyx\_A] 29:05 
+
+Can we get back to you on that? Because we'll have slightly different exams for our modules, but we'll get back to you on that ASAP. 
+
+[Onyx\_C] 29:08 
+
+Yeah. 
+
+[Parking\_A] 29:09 
+
+All right. Yeah, sure. Definitely. OK, brilliant. All right, then. Thank you. And I'll look out for the e-mail. Brilliant. All right, then you take care. Have a lovely break. Thank you. Bye. 
+
+[Onyx\_B] 29:10 
+
+Yeah, that makes sense. 
+
+[Onyx\_A] 29:12 
+
+Excellent. 
+
+Thank you, [Parking\_A]. 
+
+[Onyx\_C] 29:16 
+
+Thank you. 
+
+[Onyx\_A] 29:19 
+
+You too. Bye. 
+
+[Onyx\_C] 29:20 
+
+Thank you. 
+
+ 

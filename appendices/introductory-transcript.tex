@@ -1,0 +1,2226 @@
+\section{Introductory Meeting Transcript}
+\label{app:introductory-transcript}
+
+\textit{All names have been anonymised to preserve confidentiality.} 
+
+\ 
+
+[Onyx\_A] 0:04 
+
+Okay, thank you. So everyone can see the slides, right? 
+
+[Parking\_A] 0:08 
+
+Yes. 
+
+[Parking\_C] 0:08 
+
+Yep. 
+
+[Onyx\_A] 0:09 
+
+Perfect. So morning, everyone. Thank you for joining us. This kind of PowerPoint should probably encompass the whole agenda because we'll need to ask you questions as we go. But yeah, without any further ado, I'll hand over to [Onyx\_C]. 
+
+[Parking\_B] 0:09 
+
+Yeah. 
+
+[Onyx\_C] 0:21 
+
+Thank you. Hi everyone. My name is [Onyx\_C]. I'm here joined of course with [Onyx\_A] and [Onyx\_B] today. We are all fourth year computer science students. We previously did three years together on the same course as well. Just a bit of background. In our second year, we did a software engineering group project, which is, it wasn't the same as what we're doing now, but it had 
+
+a lot of the kind of similar aspects to it, where we had a requirements process, we had design process and then implementation. It was a full stack polling classroom application, so where teachers can set up polls that students can do in real time. In terms of this project specifically, we have an interest in AI automation. 
+
+So kind of automating any processes using some of the new AI technology that's been released over the past couple years. And the other thing is that we're excited to work on customer-facing workflows, especially with the team at Merton, because in our second year project, it was an educational project, so there wasn't a real client. 
+
+But now we get to work with a real client, so looking forward to that. 
+
+Next slide, please. 
+
+Just some expectations that kind of we wanted to clear up before we move forward. First is that we'd want an open conversation both ways. So we would appreciate any feedback and we'll make sure to keep you updated as well. So we have our weekly meetings, I believe, every week until the end of the semester. 
+
+And so we'll make sure to bring as much as we can in terms of practical prototypes when it's appropriate, update you on our progress and blockers. And I think this will help us clarify our requirements and help us move forward at a good pace and also make sure that we're addressing the problem properly. 
+
+Next slide, please. 
+
+So we'll start off with the understanding of the challenge so far. So we had a look at the material that you presented during the initial presentation, and we also did our research through the Merton website and other sources as well. So it seems like there's two separate journeys, the first of which is the parking permit, and this seems to be handled completely by 
+
+Taranto systems right now. 
+
+And so the way it appears to us is that there's a possible reduction in using their system and then adding our system to automate certain processes there. So for example, right now, we found that they automatically cheque things like address and vehicle details so that addresses and emissions data can be verified. 
+
+But it seems like right now the main problem is customer uncertainty. So when customers need to cheque their eligibility, when they need to upload documents, we think that this is the main point that seems like where we can build our solution. And also manual handling for council teams. So we can definitely work to automate some processes on the staff side of things as well. 
+
+And then the second one was of course a parking suspension. So from our understanding, this is completely done through a form that users submit. So there's no registration here. You just submit the form and make a payment. But it seems like one of the main issues that stood out to us was a late failure detection where someone can pay 1st and then they may be rejected because 
+
+they may not be eligible or they've filled out something incorrectly, whatever the reason may be. And it also seems that there's a lot of manual process here. So we'd probably work to automate that. That seems like what the main problem is in this situation. 
+
+[Parking\_C] 3:36 
+
+No. 
+
+[Onyx\_C] 3:39 
+
+That's everything for this. I think I'll hand it over to [Onyx\_A] now for the next bit. 
+
+[Onyx\_A] 3:44 
+
+Thank you, [Onyx\_C]. So following on from our understanding, we thought, pardon me, we do an initial brainstorm to get an idea of where we could possibly take our solutions. One of the ones we thought had the most promise was kind of an AI document verifier and triage, which essentially 
+
+We'd have to clarify how this works with your existing Taranto workflow, but we're just picturing, say, someone, I think you mentioned, [Parking\_A], in the initial sponsor meeting, that sometimes you get cases of people uploading incorrect evidence types. So then that has to eventually go through to you guys, and then that begins a back and forth. One thing we'd want to do, and 
+
+We can possibly do this at the actual client-facing side on the websites itself, or once it's kind of been submitted, checking is this, say, counts tax bill when that's what's been registered as. Because you can kind of train models to tell, oh, this is not that kind of document with a pretty good confidence. 
+
+So that kind of stuff. And also pulling out data from these PDF scans and that kind of stuff. Another one we were curious about, and this will have to come when we clarify how Taranto works exactly, but checking, actually encoding eligibility rules so you can get a first pass of whatever evidence 
+
+has been submitted by an applicant and basically it would, the system would produce a preliminary, do they pass or not? Because there's, you know, from what we've understood, there are certain blockers to an application like, oh, say outstanding PCNs or the residents information. 
+
+that they provided is like out of date, for example, that kind of stuff. I already mentioned the real time feedback. Okay, the moonshot, this one, because one thing we read was your, so from what we understood with GDPR, that there's a kind of a bar on automatic decision making. So, you know, this idea of 
+
+applications come in, systems looked at it, and it's just been given its output to a response. No kind of back office workers had a look at that. So what we mean by this is basically there are kind of multi-agent systems which can do a lot of the manual cheques, but the sort of 
+
+What's the word I'm looking for? I guess any output it had would have to go through a back office worker to review everything before it gets sent off so we can kind of be within that sort of restriction of no automated decisions. And I guess following on from that, when permits have 
+
+been expired, a possible extension of what I just mentioned is if we get a new application coming in with an applicant who we verified, their circumstances haven't changed, possibly automating stuff like that so it can go straight to a back office worker so they can cheque it and hit submit. But that would again be a more reserved case. 
+
+Um, [Onyx\_B], would you like to? Oh, sorry, yeah. 
+
+[Parking\_A] 6:44 
+
+Yeah, sorry, I was just going to add to what you just described. We did something similar with the SEN Children's Special Needs team with AWS, where the back office staff, because it was 
+
+a policy, existing policy and procedures, and they were receiving quite a lot of reports from all different areas. What we did was with the help of QuickSuite, we've developed a process where the AI does all the cheques. 
+
+according to the rules and procedures. And then it presents the answer to a staff who reviews it. And then if they're happy with the conclusion, then they just press a button. 
+
+[Onyx\_A] 7:24 
+
+Mhm. 
+
+OK, so that does sound very promising. 
+
+[Parking\_A] 7:35 
+
+So it sounds like what you've just kind of described. So the ultimate decision and verification would still be with the parking staff in the back office, but it will do what you're saying is it will do all of the legwork in terms of reviewing whether they meet those criteria and what they've submitted, is it all accurate, that kind of stuff. 
+
+[Onyx\_A] 7:46 
+
+Mhm. 
+
+Exactly. 
+
+[Parking\_A] 8:00 
+
+How does that sound to you, [Parking\_B]? And because obviously this is kind of more a back end. 
+
+[Parking\_B] 8:09 
+
+Yeah, so with the AI document evidence verifier, is it, would it be clever enough to go, so quite a few we do get is a lot of people uploading documents that are out of date. So we have quite, a lot of our documents are asking for the last 12 months or valid within three months. Would the AI evidence be able to verify that as well and be looking at going 
+
+[Onyx\_A] 8:20 
+
+Mm. 
+
+[Parking\_C] 8:23 
+
+Okay. 
+
+[Parking\_B] 8:31 
+
+Okay, I can see this document date is, let's just say 2020, the 12th of December, 2025, it's still in, that can pass that part of it. Would it be able to break it down that with, obviously you can obviously verify it's a council tax bill, but could it look at the dates as well with it? 
+
+[Onyx\_A] 8:49 
+
+Yep, that's actually one of the main things we'd be looking to do. So it'd be a combination of things where you have an AI system actually pulling out that information from the scan. It put it on your system as, okay, that bit of evidence has been dated for this day, therefore we want to reject. And there's kind of two ways we could play it. We could actually present that to 
+
+[Parking\_B] 8:58 
+
+Yeah. 
+
+Yeah. 
+
+[Onyx\_A] 9:08 
+
+staff immediately and then let them send that off to the applicant. Or we could actually make it such that the system automatically bounces that back to the applicant with a reason. But in order to kind of make that sort of auditable and fair, it would have to have that reason attached. And we should allow 
+
+[Parking\_B] 9:20 
+
+Yeah. 
+
+[Parking\_A] 9:20 
+
+Yeah. 
+
+[Onyx\_A] 9:27 
+
+our applicant to sort of, because these are quite accurate, but there are possibilities that it makes a mistake. So they could bounce it back to staff saying, oh, actually, no, no, this is, this is within the date or this is accounted taxable, what have you. So yeah, we could do that and we would have to, oh, sorry, go on. 
+
+[Parking\_B] 9:33 
+
+Yeah. 
+
+[Parking\_A] 9:33 
+
+Yeah. 
+
+Yeah. 
+
+And I know, yeah, and totally, and I know systems that do those things. Recently, we just went through renting a recommendation and all of that, we had to do proof of idea upload, but it was an app, you have to do it through the app. 
+
+[Onyx\_A] 9:59 
+
+Mm. 
+
+[Parking\_A] 10:01 
+
+you have to upload your proof of ID and your place as well. And it tells you there and then if it's acceptable or not. So the documents that I uploaded, it tells me there and then if it's accepted or not. 
+
+[Onyx\_A] 10:10 
+
+Mhm. 
+
+Okay, excellent. 
+
+[Parking\_A] 10:15 
+
+Yeah, so yeah, definitely there is potential there. Do you want us to ask you questions as we go along or do you want us to let you finish? 
+
+[Onyx\_A] 10:20 
+
+Oh, [Parking\_C]. 
+
+I think with the initial ideas and the questions, yeah, feel free to jump in because, yeah, it's easier to struggle down. 
+
+[Parking\_A] 10:29 
+
+Okay. 
+
+[Parking\_B] 10:29 
+
+Okay. 
+
+[Parking\_C] 10:30 
+
+Can I just ask a quick question? Just obviously, like these kind of solutions sound really great. And am I right in thinking that this would be, these cheques would be happening within Taranto? 
+
+[Onyx\_A] 10:32 
+
+Placements. 
+
+Mhm. 
+
+That's one of the main things we wanted to clarify with you guys of what scope do we have to work within. 
+
+[Parking\_C] 10:44 
+
+Okay, because obviously we would need to also, you know, communicate this with Taranto and make sure it's something that can happen. Because if not, it would almost need to be like a verification that happens before the application is made, which, you know, would again is great. It would cut down time. 
+
+[Parking\_B] 10:44 
+
+Mm. 
+
+[Parking\_A] 10:46 
+
+So. 
+
+[Onyx\_A] 10:50 
+
+Mm. 
+
+Exactly. 
+
+[Parking\_A] 10:58 
+
+In advance, yeah. 
+
+[Onyx\_A] 10:59 
+
+Yeah. 
+
+[Parking\_C] 11:04 
+
+in a lot of different areas, but I guess it is then a two-step process in a way, because we're doing like a verification before an application is made. So yeah, I mean, not that I'm saying that's a negative, but I just wanted to try and get my head round like the process that we'd be looking at. 
+
+[Onyx\_A] 11:09 
+
+True. 
+
+Mmh. 
+
+[Parking\_B] 11:13 
+
+Din. 
+
+[Parking\_A] 11:19 
+
+Yeah, um... 
+
+[Onyx\_A] 11:20 
+
+No, thank you for your question, because that's exactly one of the main things we wanted to clarify with you guys today about what scope do we have to work within saying, especially with a parking, because from what we've seen Taranto primarily use it for parking rather than suspension. Was that correct? 
+
+[Parking\_B] 11:31 
+
+Yeah. 
+
+[Parking\_C] 11:33 
+
+Suspensions, yeah, we don't use it for suspensions, that's done outside of the system. 
+
+[Parking\_B] 11:33 
+
+Yeah, we don't do that. 
+
+[Onyx\_A] 11:36 
+
+Yeah. 
+
+[Parking\_B] 11:37 
+
+Bullet. 
+
+[Onyx\_A] 11:38 
+
+Exactly. So just clarifying those kind of things today was exactly what we wanted to talk about. So thanks for bringing that all up. 
+
+[Parking\_C] 11:41 
+
+Okay, cool. No worries. 
+
+[Parking\_B] 11:42 
+
+Mm mm. 
+
+[Parking\_A] 11:44 
+
+Is it worth, sorry, I forgotten the name of the person, the back end technical person who looks after Taranto? Yeah, [Technical\_A], is it worth bringing him in, not today, obviously, but or linking it with the students? Yeah. 
+
+[Parking\_B] 11:46 
+
+Yeah. 
+
+[Parking\_C] 11:52 
+
+[Technical\_A]. 
+
+Yeah. 
+
+Probably is at some point, yeah. I think once we've kind of maybe had this initial sort of kick-off meeting and we understand what we're looking to do, it probably is worth getting him involved actually. Do you think, Tang? 
+
+[Parking\_B] 12:03 
+
+Yeah, yeah. 
+
+[Parking\_A] 12:03 
+
+Okay. 
+
+Ngoc. 
+
+OK. 
+
+[Parking\_B] 12:11 
+
+Yeah, I think so, because then he can go back. He's the contractor for Taranto, so he can go back to them and then be able to feedback this as well. 
+
+[Parking\_C] 12:12 
+
+Yeah. 
+
+Yeah. 
+
+[Parking\_A] 12:15 
+
+Yeah. 
+
+[Onyx\_A] 12:19 
+
+That would be excellent. Thank you. 
+
+[Parking\_B] 12:21 
+
+Yeah. 
+
+[Onyx\_A] 12:22 
+
+Okay, I think that's everything for resident parking, unless anyone else had any more thoughts. 
+
+Okay, excellent. 
+
+[Parking\_C] 12:27 
+
+No, that's fine. 
+
+[Onyx\_A] 12:29 
+
+Okay, [Onyx\_B], can I hand over to you for the parking suspension? 
+
+[Parking\_B] 12:32 
+
+Yeah, OK, thank you. So, as for initial ideas for parking suspension, some ideas included a one idea was programmable rule system for checking suspension eligibility. So, 
+
+For example, if if someone if a user asks to suspend the location, but it turns out I was there some essential rd works happening there, then that could be that could. 
+
+that could have some auto feedback that says, no, you can't, you can't suspend there rather than having to send form in first and then wait for feedback. So that's one idea. Another idea 
+
+I mean, I guess this is more of a quality of life thing, but when entering the location, you could do it via a sort of interactive map. So you select the location via the map and then 
+
+and then choose to apply to suspend that area. Another idea is to add QR codes to the parking waivers, so enforcement. 
+
+[Parking\_B] 14:06 
+
+Boast. 
+
+[Parking\_B] 14:10 
+
+Do I hear something? 
+
+[Parking\_A] 14:13 
+
+Yeah, we can hear you. 
+
+[Parking\_B] 14:14 
+
+Yeah, okay. 
+
+So, what was I going to say? So enforcement, so like traffic wardens can verify against system live and 
+
+And another idea was just to get instant confirmation via booking, via either e-mail or SMS when, well, when first you book and also when the suspension is actually deployed. 
+
+[Parking\_B] 14:47 
+
+Yeah. 
+
+[Parking\_B] 14:50 
+
+And I believe that's everything we have for this. 
+
+[Onyx\_A] 14:55 
+
+Okay, thank you, [Onyx\_B]. So if you, oh, yeah. 
+
+[Parking\_B] 14:56 
+
+Yep. Oh. 
+
+[Onyx\_A] 14:59 
+
+And. 
+
+[Parking\_A] 14:59 
+
+Just on the suspension sign deployed, obviously what I understand, and [Parking\_B] and [Parking\_C] do come in, understand is physically someone goes and deploys those signs. 
+
+[Parking\_B] 15:02 
+
+Yes. 
+
+[Parking\_B] 15:04 
+
+Yeah. 
+
+[Parking\_B] 15:09 
+
+I. 
+
+[Parking\_A] 15:15 
+
+Is there any way, can we look at, is there any way of... 
+
+[Parking\_B] 15:16 
+
+Yes, yeah. 
+
+[Parking\_A] 15:20 
+
+automating that in. 
+
+reduce the requirement for someone physically having to go and put the poster up or sign up. 
+
+[Parking\_B] 15:23 
+
+Yeah. 
+
+Um, I don't know many. 
+
+[Parking\_C] 15:31 
+
+I don't know if it's a legislative thing, is it maybe, [Parking\_B], that they have to have something visible, something has a notice has to be up, I think. 
+
+[Parking\_B] 15:33 
+
+Yeah. 
+
+[Parking\_B] 15:34 
+
+Mmh. 
+
+[Parking\_A] 15:37 
+
+Okay. Okay. 
+
+[Parking\_B] 15:38 
+
+Yeah, I don't think many councils do do virtual suspensions in place. I think that is a historical thing that signs always have to go up to allow other rd users to see that physical bay being suspended. Obviously, there's, I think with this, like this is probably the one, I know the permit one. 
+
+[Parking\_B] 15:38 
+
+Mo. 
+
+[Parking\_A] 15:44 
+
+Anh. 
+
+Okay. 
+
+[Parking\_B] 15:58 
+
+would be kind of speaking to Taranto. This would be the one that I'd think would be most room to work on because we don't have a system for this. So there's no challenges on that side for you guys to be having to talk to a supplier or anything like that because this is just done via Mo and this is an e-form. So any improvement on this would be 
+
+[Parking\_C] 15:58 
+
+Begum. 
+
+Yeah. 
+
+Yeah. 
+
+[Parking\_B] 16:20 
+
+like welcome and probably be a good point to work on. Like the interactive map you've just mentioned there, [Onyx\_B], was, that's a good thing because when we've been to other councils, a lot of other councils do have this on their systems where it shows it. So I feel like we're a little bit behind on that with not having something that built in. 
+
+[Parking\_C] 16:21 
+
+Yeah. 
+
+[Parking\_B] 16:34 
+
+Yeah. 
+
+[Parking\_A] 16:36 
+
+The. 
+
+[Parking\_B] 16:40 
+
+And as you mentioned earlier as well, the whole fact that somebody has to complete a whole form before they actually get refused from us if we've got a duplicate already built in. So it is something we're very keen on looking to improve with this is the suspension one, because we know it's kind of just the basic one we've got at the moment. 
+
+[Parking\_C] 16:58 
+
+Yeah. 
+
+I think as well, this for us is where this is what causes us probably the most aggravation in the back office because number one, it's time sensitive. And \#2, we find that a lot of people because it's just a free text box and they can put in whatever they want for their location, they don't necessarily, they're not necessarily selecting bays that they want. They just put 
+
+[Parking\_B] 17:02 
+
+Mm. 
+
+[Parking\_B] 17:08 
+
+But. 
+
+[Parking\_C] 17:20 
+
+any address down, we then go to maps to cheque them and you know, that actually doesn't exist. So there's a lot of back and forth between us and the applicant, which obviously is what slows the whole process down. So yeah, like [Parking\_B] said, for us, this one is sort of our area that we'd really like to improve on because it is so basic how we do it at the moment. 
+
+[Parking\_A] 17:35 
+
+Din, yeah. 
+
+One other thing with this, when you receive the e-form, it might be useful to see and built in what cheques you do to understand and verify the application. So they could possibly 
+
+build that into the process. So you don't have to do those manual cheques, but I suppose they would need to know step by step what cheques you do. 
+
+[Onyx\_A] 18:10 
+
+Exactly. 
+
+[Parking\_B] 18:10 
+
+Yeah, we could just we could just put a step-by-step guide for you just exactly how it goes from point the start of the application to the point of when the signs go up or we refuse it. So we can just we can put that together in a Word document and send it over. 
+
+[Parking\_B] 18:11 
+
+Mo. 
+
+[Onyx\_A] 18:23 
+
+That'd be really helpful. Thank you. 
+
+[Parking\_C] 18:23 
+
+Yeah. 
+
+[Parking\_B] 18:23 
+
+Yes, that'll be helpful, yeah. 
+
+[Parking\_B] 18:24 
+
+Yeah. 
+
+[Parking\_C] 18:25 
+
+Mhm. 
+
+[Onyx\_A] 18:25 
+
+Awesome. It's interesting actually that you honed in on the interactive map because we were drawn to the idea from your actual existing map to cheque parking, sorry, permit eligibility. 
+
+[Parking\_B] 18:30 
+
+The. 
+
+[Parking\_B] 18:36 
+
+Yeah, yeah, because yeah, we use Google Maps. That's what we use at the moment. Like, obviously, it's not great. And as I said, he just said there, if somebody puts they want five bays and then, because they, if they don't do a site visit themselves, and some people, most people won't, you might get to that. And then you've got two disabled bays sitting there and then that's a whole different 
+
+[Parking\_A] 18:41 
+
+Okay. 
+
+[Onyx\_A] 18:51 
+
+Mm. 
+
+[Parking\_B] 18:58 
+
+way we need to map that sign out. So it is a lot, it's long-winded the way we do it. And as I said, we've been to other councils and we've seen this screen where it says a suspension is live there, so you can't have another one. So we know it can be done. It's just obviously we've never had it like that at all. 
+
+[Parking\_A] 19:13 
+
+[Parking\_B], do you have a name? Are you can you do you remember names of any of the other council? 
+
+[Parking\_B] 19:20 
+
+It was, yeah, Camden was one of them, because I know we were literally there and like that was God, that was nearly 10 years ago, so probably moved on even more since then. But yeah, I know it was Camden that had the screens up with the suspension. So I'll put that in the Word doc as well. 
+
+[Parking\_A] 19:34 
+
+All right, so obviously they can have a look at and do a bit of benchmarking as well. 
+
+[Parking\_B] 19:38 
+
+Yeah, yeah. 
+
+[Parking\_C] 19:40 
+
+It might also be worth mentioning that when we initially sort of were moving over to Taranto, when they demoed the system to us, there was an element within it that could do some form of suspension, but also would then interlink with like the resident data that we had. So like if you put a suspension in place, say if it was a long term suspension with multiple bays, 
+
+it could almost then send out a message to people on that road to let them know. So I'm just sort of saying that just in case you guys want to explore that a little bit with them. I'm guessing at some point you may sort of have some kind of meeting with them. It might be an option. 
+
+[Parking\_A] 20:09 
+
+Okay. 
+
+[Parking\_C] 20:21 
+
+But it's not one. I know [Technical\_A] did start looking into it, didn't he, [Parking\_B], but it didn't really sort of get much further. 
+
+[Parking\_B] 20:25 
+
+Yeah, yeah, I can't remember the reason why we never followed that. But yeah, it might be worth just pointing that in. And then when we do add [Technical\_A] to the call at some point and we can ask him, it might be something that we can look into with it as well. 
+
+[Parking\_C] 20:28 
+
+No. 
+
+[Parking\_A] 20:38 
+
+Yeah. 
+
+[Parking\_C] 20:39 
+
+Mm. 
+
+[Onyx\_A] 20:40 
+
+Okay, I can see. 
+
+[Parking\_A] 20:41 
+
+Do you currently do you currently have a like a is it an Excel spreadsheet that you work from or in the back office? So like a log? What do you work from at the moment if it's not Taranto? 
+
+[Parking\_C] 20:53 
+
+Yeah, so we get the e-forms come in, our staff produce the suspensions, and then we keep an Excel spreadsheet with the log of all of the locations, the bays, how much they've paid, any notes that we need to put on there or, you know, left on there. And I can't, I don't know if they're still doing it, but I know at one point the engineers who actually go out and put the signs up would make a note of any vehicles that were parked in those bays. And that's another 
+
+[Parking\_A] 20:55 
+
+Mm. 
+
+[Parking\_C] 21:16 
+
+piece of information that gets brought back into the office. And that's because obviously once the suspension goes live, if there's a vehicle parked in the bay that was there when the signs went up, then obviously they wouldn't be, they wouldn't have to pay the PCM because they wouldn't be aware the suspension was happening. So there's a couple of 
+
+[Parking\_A] 21:26 
+
+Okay. 
+
+[Onyx\_A] 21:33 
+
+Mm. 
+
+[Parking\_C] 21:35 
+
+sort of little things as well that happen not only just when the sign goes up, information that also comes back to the office. 
+
+[Parking\_A] 21:41 
+
+So, in that case, it... 
+
+[Onyx\_A] 21:41 
+
+So to clarify, that's... I'm sorry, go on. 
+
+[Parking\_A] 21:43 
+
+Sorry, it might be useful as well if you could share that spreadsheet, but retract any personal data. 
+
+[Parking\_C] 21:49 
+
+Okay. 
+
+Yeah. 
+
+[Onyx\_A] 21:54 
+
+So to clarify, that's okay, we didn't actually think about this with our initial research. So once you've actually got the suspension live, that so the kind of exceptions, if you like, that already existed and then even enforcement. So that's also done manually at the moment as well. Is that what you're saying? 
+
+[Parking\_B] 21:54 
+
+Yeah. 
+
+[Parking\_A] 22:08 
+
+Inject. 
+
+[Parking\_C] 22:09 
+
+Yeah. 
+
+[Onyx\_A] 22:09 
+
+Okay, got you. That'd be quite helpful because in my mind at least I'm picturing, we could kind of develop a dashboard, some kind of suite basically with these different, okay, I'm with you. Awesome. Were there any other thoughts or remarks on? 
+
+[Parking\_B] 22:10 
+
+Yeah. 
+
+[Parking\_A] 22:20 
+
+But also might be potential where when someone's putting up that sign and if there is a vehicle there, instead of having to come back to the office, access the Excel spreadsheet and update, maybe they can do it on the spot. 
+
+[Onyx\_A] 22:29 
+
+Mm. 
+
+[Parking\_B] 22:35 
+
+Mm. 
+
+[Onyx\_A] 22:35 
+
+Yeah, that does sound very doable. Awesome. So yeah, any other remarks on parking suspension? Okay. 
+
+[Parking\_A] 22:37 
+
+Mm. 
+
+[Parking\_B] 22:42 
+
+I think it looks good, thank you. 
+
+[Onyx\_A] 22:44 
+
+You're very welcome. Okay, general questions. First one, we were going to ask you this over e-mail, but we thought it's easier to talk about it here. Did you want us to work on both journeys or was it just more of a case of whichever one there's more scope to work on, so say parking suspension, that would be the main focus? 
+
+[Parking\_A] 23:03 
+
+So I answered this question to. 
+
+Who's the lead? I forgot his name now. 
+
+From the college. [GPR\_B]. Yeah, I asked that question to [GPR\_B] and he said, because what we wanted to do in the back office that really wanted to focus on the suspension, because that's where the biggest headache is. But [GPR\_B] said we couldn't change it. So therefore he said, talk about optimising parking journeys rather than just focusing on the suspension. 
+
+[Onyx\_A] 23:13 
+
+Oh, uh, [GPR\_B]. 
+
+Hmm. 
+
+[Parking\_A] 23:35 
+
+So it might be, I know the back office would prefer focusing on suspension because they've done a lot of work around parking permit and there isn't much scope. But [GPR\_B] said clearly we couldn't change at this stage. But so maybe it's a question for [GPR\_B], but I know back office wanted to concentrate more on the suspension journey. 
+
+[Parking\_B] 23:51 
+
+Boast. 
+
+[Onyx\_A] 23:55 
+
+Okay, interesting. So we kind of have scope if we can have a chat with him about that. Awesome. 
+
+[Parking\_B] 23:56 
+
+Mm. 
+
+[Parking\_A] 23:59 
+
+Yeah. 
+
+[Parking\_B] 24:00 
+
+Yeah, I think so. Just to add, just to add to that a little bit, I think the reason why we, again, the reason why we kind of went with suspensions was, as [Parking\_A] was saying, was basically suspensions is the one that's kind of the basic what we've got at the moment and we don't have a system for it. It's kind of done from an e-form to the team, 
+
+the team to the engineers out on sign and that's all done. So there's no system that would be the one that when you guys are looking at it, working on it would be the least challenging. I think with the permit system, we're not saying it's perfect, but we think personally what we've seen over the years we've been working here is, it's like what [Parking\_C] said earlier, it's all well and good seeing all of this on here. 
+
+[Onyx\_A] 24:19 
+
+Yeah. 
+
+[Parking\_B] 24:41 
+
+but then it goes over to a supplier that will go, no, sorry, I can't do that. Like, so we kind of want to get a benefit from you guys working on this. And we know what we've seen previously with this is we don't want you go into the supplier and they go, no, knock back. You've wasted your time where we know the suspensions is sitting there. There's not really going to be a knock back on this because 
+
+[Onyx\_A] 24:45 
+
+Mm. 
+
+Mm. 
+
+[Parking\_B] 25:02 
+
+it's with us and we know we then need some improvements. Even if we don't get a mapping, but there's some kind of improvement from you guys, from this piece of work that goes to our suspensions will be welcome. It's just with the parking one, it's just been a bit of history, we would know that that would be your more challenging one, not on the aspect of putting the work together, it's just getting the supplier 
+
+[Parking\_A] 25:03 
+
+Yeah. 
+
+[Parking\_C] 25:04 
+
+Yeah. 
+
+[Parking\_A] 25:19 
+
+Yeah. 
+
+[Parking\_B] 25:24 
+
+to just maybe going, well, we can't do that, if you get what I mean by that. 
+
+[Onyx\_A] 25:27 
+
+Mm. 
+
+Got you, so it's more so a compliance thing than a scope thing. 
+
+[Parking\_B] 25:28 
+
+Mm. 
+
+[Parking\_B] 25:30 
+
+Yeah, I think so. And that's what we worry about a little bit more. That suspension one would be a more easy one for you to pick up straight away. 
+
+[Parking\_A] 25:34 
+
+Yeah. 
+
+[Onyx\_A] 25:38 
+
+Okay, no, that is very helpful to know. Thank you. 
+
+[Parking\_A] 25:38 
+
+Yeah. 
+
+So definitely I would say clarify it with [GPR\_B] please because yeah. 
+
+[Onyx\_A] 25:44 
+
+Okay. Right, so that's that. We read through on your existing pages kind of standard GDPR. And obviously we do understand going into this project, we will try and kind of operate by principles of data minimization and those kind of things. But were there any other 
+
+kind of policies we should be reading through as we go through this project or is it kind of standard UK GDPR law? 
+
+I know that's quite a difficult thing to answer on the spot. I appreciate, but if it rings any bells. 
+
+[Parking\_C] 26:14 
+
+Yeah, I'm not totally sure on that question, if I'm honest. We might need to cheque. 
+
+[Parking\_B] 26:15 
+
+Ansh. 
+
+Yeah. 
+
+[Onyx\_A] 26:19 
+
+Okay, thank you. 
+
+[Parking\_B] 26:19 
+
+Yeah, it would depend on what you request as well. So obviously, if you request something that is part of the work you're doing, you can obviously just send it over to us and then we can double cheque if that's the information given. Obviously, the standard stuff, we wouldn't give out any personal data or addresses and stuff like that. We can give you out a lot of data-driven figures and stuff like that, where if you needed, 
+
+[Onyx\_A] 26:22 
+
+Right. 
+
+[Parking\_A] 26:34 
+
+Yeah. 
+
+[Parking\_B] 26:41 
+
+how many permits we've got, suspensions we've got, all of that standard stuff we can provide. But anything that's personal, obviously we wouldn't. And anything we're unsure about, we'll obviously cheque. 
+
+[Onyx\_A] 26:50 
+
+Okay, that's perfect. That actually answers \#4 too. Right, measurable impact, I think you've all kind of touched on this. So staff hours saved, efficiency for our applicants. But I guess, yeah, does anything else come to mind when you guys, you mentioned it, I think in your initial presentation about measurable impact. So we just wanted to pick your collective brains on that. 
+
+[Parking\_B] 26:53 
+
+Hmm. 
+
+[Parking\_C] 27:02 
+
+Mm. 
+
+[Parking\_A] 27:12 
+
+I think possibly include the measurable impact for the residents or the applicant as well. 
+
+[Onyx\_A] 27:18 
+
+Mm. 
+
+[Parking\_C] 27:18 
+
+Anh. 
+
+[Parking\_A] 27:19 
+
+because I know our leaders always focus on how is it benefiting the residents and applicants. So definitely that would be a good story. 
+
+[Parking\_C] 27:24 
+
+Yeah. 
+
+[Parking\_B] 27:28 
+
+Yeah. 
+
+[Parking\_C] 27:28 
+
+Mm. 
+
+[Onyx\_A] 27:28 
+
+Mm. 
+
+Okay, we've already touched on this. It looks like ideal solutions. I guess we can move past that. Oh, yeah, how Taranto is used by the back office. Exactly. I guess that's probably best put to that gentleman you mentioned earlier, is it? Okay. 
+
+[Parking\_A] 27:40 
+
+So, yeah. 
+
+Yeah, [Technical\_A]. So I've been on other projects, not in Merton, but when I worked in Capita. 
+
+[Parking\_C] 27:43 
+
+Assam. 
+
+[Parking\_A] 27:52 
+
+where services were not allowed to, or it wasn't efficient to say, like in this example, go to Taranto, but there was a middle ground where we could ingest some of the information, real life data. So that might be an option to, if we were looking at. 
+
+parking might be an option to look at ingesting rather than accessing Taranto straight away. 
+
+[Onyx\_A] 28:17 
+
+Okay. And then scope to automate. Yeah, so we've discussed that a bit where, at least from what I've gathered, parking suspension is very much the uncharted frontier for us student perspective wise. But then with anything to do with resident parking permits, then we'd have to kind of 
+
+[Parking\_A] 28:18 
+
+Yeah. 
+
+[Parking\_C] 28:24 
+
+Mm. 
+
+[Onyx\_A] 28:37 
+
+juggle between building stuff for you guys locally, how would that interact with Taranto and there's that. Okay, got you. Perfect. I think that's everything for general questions. Yeah, resident parking, we've talked about some of this. 
+
+[Parking\_B] 28:43 
+
+You. 
+
+[Onyx\_A] 28:51 
+
+Yeah, so I think you touched on this, [Parking\_A], in the initial presentation you did last week. With invalid evidence, is that a manual review thing? So you find that you've received the evidence, you examine it, it's invalid, you have to go back manually and write to the applicant, or is that at least somewhat automated? 
+
+[Parking\_A] 28:56 
+
+Thank you. 
+
+[Parking\_B] 29:05 
+
+Yeah. 
+
+[Parking\_C] 29:10 
+
+Yeah, so we've got, sorry, we've got within the system, we can refer back to the resident. So the permit remains valid the whole time this is happening. So they're fine, they're still parking for something they've paid for. But yeah, through the Taranto system, we will contact them and say, 
+
+[Parking\_B] 29:10 
+
+Yes, OK. 
+
+Got. 
+
+[Parking\_C] 29:28 
+
+you know, wherever document is you've uploaded is incorrect because of this reason, this is what we'll accept. And we've done a piece of work on that recently, which has kind of streamlined it a little bit and it stopped the amount of back and forth. But that is still something that, you know, is probably one of the pain points for us because it then just, it can turn into just a conversation. So, you know, it's just someone then referring, coming back to us, not 
+
+[Onyx\_A] 29:33 
+
+Mhm. 
+
+Mm. 
+
+[Parking\_C] 29:53 
+
+with what we've given them, but basically, you know, questioning why we wouldn't accept the first document. So, yeah, and that, so that's how we do it. I mean, sometimes we will pick up the phone, but we try where possible just to keep it in the system so that we've got that audit trail as well. 
+
+[Onyx\_A] 30:07 
+
+Of course. 
+
+[Parking\_A] 30:07 
+
+So when it's on the system and when you say it's done through the system, is it system emails? 
+
+[Onyx\_A] 30:07 
+
+Um... 
+
+[Parking\_C] 30:12 
+
+Yeah, it's well, it's messages into their into their Taranto account. 
+
+[Parking\_A] 30:13 
+
+Yeah. 
+
+[Onyx\_A] 30:17 
+
+Oh, so through that kind of messenger portal. 
+
+[Parking\_A] 30:18 
+
+Oh, into the Taranto time, okay. 
+
+[Parking\_C] 30:18 
+
+Yeah, so they have to log into their account. 
+
+[Parking\_A] 30:21 
+
+Oh, okay. And do they normally get a message to say, like a SMS message to say, you have a message and done? 
+
+[Parking\_B] 30:27 
+
+Yeah, I get an e-mail just to say there's been an update in your account, please log in. 
+
+[Parking\_C] 30:30 
+
+Yeah. 
+
+[Parking\_A] 30:32 
+
+Okay. 
+
+[Onyx\_A] 30:34 
+
+OK, awesome. Following on from that, actually. So what we've understood is that there are some degree of automated cheques about things like residency and emissions. How, well, that's what we read from your websites. How does that actually work? Is that again all done through Taranto? 
+
+[Parking\_B] 30:49 
+
+So we don't actually do an auto cheque at the moment through Taranto. So when we were previously with Ringo, we had Experian that checked the address verification for us, but we still had to have a manual vehicle upload. We didn't do any verification cheques. 
+
+[Onyx\_A] 30:55 
+
+Oh, okay. 
+
+[Parking\_B] 31:09 
+
+While a few times now since we've moved to Ringo and Taranto, these have been reviewed to see if we can get these automated cheques in. I believe off the top of my head, I think there was a cost element to them that kind of probably put the back burner on them. The council tax one was 
+
+was more the fact that the council tax is 1 form of two proofs that we need to accept. So even though when our appeal was to say you have this as an automated process, their argument was, well, it's only automating one part of it. They still need to upload another proof of address. So it doesn't do the job. 
+
+[Onyx\_A] 31:33 
+
+Mm. 
+
+Oh, I see. 
+
+[Parking\_B] 31:47 
+
+So it doesn't really do the job for it. If it was one form of address proof, then it would, because it clears that whole process out. But because they would need to still upload another bill with it, it's kind of, well, you've got one part, but not the other part. So I just believe over the years with this, as I said, I think it's more 
+
+[Onyx\_A] 32:02 
+
+Mm. 
+
+[Parking\_B] 32:07 
+
+Just off. 
+
+I believe it's a cost element, but [Technical\_A] would be a better person to be able to answer that. 
+
+But at the moment, it is all manual. It is they upload their address proof and their vehicle proof. 
+
+[Onyx\_A] 32:16 
+
+Okay. 
+
+I see, and then just so I've answered correctly, so then we've got staff logging into their Taranto pools to do that manual review on there, is that correct? 
+
+[Parking\_B] 32:30 
+
+Yes, so what will happen is, so obviously with Taranto, if you fill in your vehicle on Taranto, it will pick up the vehicle details because it reads it from a third party company they have. Their company obviously gets that information from DVLA. So it's kind of, we do sometimes get a bit of a delay in the vehicle change or new vehicles. 
+
+[Onyx\_A] 32:31 
+
+Okay. 
+
+Mhm. 
+
+[Parking\_B] 32:53 
+
+that Taranto won't pick up. So we have questioned the update timing with Taranto, how long do they have when they update new vehicles and stuff like that. So, but in general, every proof that comes through for the parking is uploaded manually and we cheque it manually. There's no like this has been approved, this can go through. 
+
+[Onyx\_A] 32:53 
+
+Mm. 
+
+I see. Thank you for clarifying that. And it kind of leads me into the next point of, [Parking\_A], I think you mentioned in the initial sponsor meeting that you, as the council specifically went to the DVLA for some kind of request. We just wanted to ask you to elaborate on that because we were curious about what you were asking for and what they weren't able to give you. 
+
+[Parking\_A] 33:33 
+
+So, I think [Parking\_B], it was mentioned that back office will be able to mention, elaborate on it a bit more. So, I think we'll see a year ago that you've explored having some sort of automation cheque with DVLA and it came out that they couldn't, they wouldn't give you the access. 
+
+[Parking\_B] 33:40 
+
+Yeah. 
+
+[Parking\_A] 33:53 
+
+To cheque in. 
+
+[Parking\_B] 33:53 
+
+Yeah, so, yeah, so just off of this, so DVLA, we use DVLA for our PCNs, so they provide us the information of all of that regarding the PCN side of it. Again, I believe with the DVLA, it wasn't kind of keen to use it with permits. Again, 
+
+[Onyx\_A] 34:00 
+
+Okay. 
+
+[Parking\_B] 34:11 
+
+It's kind of [Technical\_A] will be able to more elaborate and my understanding was another cost element, but I'm not sure you can use the same service for permits that you do with the PCNs, but again, that's just... 
+
+[Parking\_C] 34:21 
+
+I think with the PCN, sorry to interrupt you there [Parking\_B], I think that the thing with the PCN team as well, that all they give them is the keeper details of the vehicle. They don't actually provide them any of the vehicle specifics, which is obviously the area that we would want to be looking into because of surcharges, emissions, that kind of thing. 
+
+[Onyx\_A] 34:34 
+
+Mm. 
+
+[Parking\_B] 34:35 
+
+Yeah. 
+
+[Parking\_C] 34:39 
+
+And I think it was Jim that maybe mentioned it in the previous meeting and he said that they wouldn't allow us to have access to it. 
+
+[Parking\_B] 34:47 
+
+Yeah. 
+
+[Onyx\_A] 34:47 
+
+I see. Okay, perfect. I think, okay. 
+
+[Parking\_C] 34:51 
+
+Which is interesting because obviously Taranto do use them as this third party and I think other people, so they do have the information, they do provide it, but they just won't give it to us directly. So it's going through that third party. 
+
+[Onyx\_A] 34:55 
+
+Mm. 
+
+That's actually one of the things we were wondering because clearly the DVLA is being engaged with on different terms, but like the way in which they are is not quite clear. So yeah, I appreciate that kind of frustration. 
+
+[Parking\_C] 35:08 
+
+Yeah. 
+
+I think it was, what was the company, [Parking\_B]? Was it UK Data Warehouse, Data Warehouse, or I have got it joined down from. 
+
+[Parking\_B] 35:17 
+
+Yeah, the only the only downfall with that would be and more I'm thinking about is that with that third party, they obviously just ask about the vehicle details themselves. So they just say, is this diesel and stuff like with our proof, the vehicle needs to be registered at that address of the applicant. 
+
+[Parking\_C] 35:29 
+
+Yeah. 
+
+[Onyx\_A] 35:36 
+
+Mm. 
+
+[Parking\_C] 35:36 
+
+Yeah. 
+
+[Parking\_B] 35:37 
+
+So where DVLA are giving that third party the vehicle details, we would need more additional information with DVLA and that's where I think maybe the challenge comes where we're asking for the whole details, they're addressed. Yeah, because even if we just got the vehicle details from DVLA, 
+
+[Parking\_C] 35:46 
+
+Mhm. 
+
+Well, everything, aren't we? Yeah, yeah. 
+
+[Onyx\_A] 35:50 
+
+Yeah. 
+
+[Parking\_B] 35:55 
+
+we would have to go back to the customer and ask, is the vehicle registered to the address? So you double it and work a little bit. So yeah, I think that might be the reason why. 
+
+[Onyx\_A] 36:00 
+
+Mm. 
+
+[Parking\_C] 36:02 
+
+Mm. 
+
+[Onyx\_A] 36:05 
+
+Yeah, as far as hurdles goes, that does make sense. You asking a fair bit more. Right, so I guess we covered number six, because if it's a manual review process, you obviously would need the documents up front. 
+
+Yeah, 8 we clarified. I guess, yeah, \#7 is more of an open question of what are the main reasons that you kind of have delays in permit processing, but you've kind of touched on this already. So it's manual review mainly and also evidence, but was there anything else that came to mind? 
+
+[Parking\_C] 36:36 
+
+I think as well, like if we were to look at like figures from November 2024, that was obviously when we went live with Taranto. And I wouldn't necessarily say they were complete, well, they were accurate because it was, we were going back and asking for more information, but I think it was more a case of the residents getting used to the new system. 
+
+[Onyx\_A] 36:54 
+
+Oh, I see. 
+
+[Parking\_C] 36:55 
+
+reading things properly. I do think that when we, so obviously they'll be uploading documents every 5th renewal. So our next kind of batch will be May next year where people have had a six month permit and they're hitting their fifth renewal. And I think by that point, because they've done it before, they're going to have a better understanding of what we want. 
+
+[Onyx\_A] 37:05 
+
+Mm. 
+
+[Parking\_C] 37:15 
+
+So I don't think it's going to be quite as many referrals back and forth as what happened in 2024. 
+
+[Onyx\_A] 37:21 
+
+I see. Yeah, that does make sense from the user point of view, kind of the friction. 
+
+[Parking\_C] 37:22 
+
+If that makes sense. And actually since then, we also have access to the electoral register as well now. So quite often, if somebody doesn't provide us, say, two documents and only one, we've got that resource there that we can cheque, which we didn't have when we went live with Taranto. 
+
+[Onyx\_A] 37:29 
+
+Okay. 
+
+Mm. 
+
+Okay, that does make sense. Thank you. I think that's everything for our questions on resident parking. I think, [Onyx\_B], I'm handing over to you for park suspension questions. 
+
+[Parking\_A] 37:51 
+
+Sorry, can I just add something? Sorry, John. 
+
+[Parking\_B] 37:51 
+
+Kate. 
+
+[Onyx\_A] 37:52 
+
+Oh, sorry. 
+
+[Parking\_B] 37:54 
+
+Yeah. 
+
+[Parking\_A] 37:56 
+
+Would it be useful? I don't know, it's a question. 
+
+If you, if you, would it be useful for you to look at the process in the back end of Taranto? 
+
+[Onyx\_A] 38:09 
+
+App. 
+
+[Parking\_A] 38:10 
+
+Yeah. 
+
+[Onyx\_A] 38:11 
+
+Possibly, but then I guess it goes back to the kind of issue that [Parking\_B] was raising earlier about even with that, if we're not kind of clear on how much scope we have to work within their systems, it might not be something that would give us much return. But if we were able to, then yes, I suppose it would definitely. 
+
+[Parking\_A] 38:21 
+
+Anything. 
+
+[Parking\_C] 38:31 
+
+Yeah, I mean, we do have a test system as well within Taranto. So like, you know, if you were to find out that Taranto are okay for you to do what you would like to do, we by all means, we can sit with you, go through the customer journey from the back office. We then from their customer portal, then what we do in the back office as well. 
+
+[Onyx\_A] 38:34 
+
+OK. 
+
+[Parking\_C] 38:49 
+
+And then that might sort of help you sort of see maybe areas where you think we could change things or add things in. 
+
+[Onyx\_A] 38:56 
+
+Honestly, that'd be perfect across both journeys. 
+
+[Parking\_A] 38:56 
+
+Anh. 
+
+And one last question before we move to suspension. 
+
+[Parking\_C] 38:59 
+
+Yeah. 
+
+[Parking\_A] 39:03 
+
+[Parking\_B], [Parking\_C], do you know any local authority who have got this process right and automated it and verify everything, you know, the what good looks like ideally? Do you know of any borough who might have got it right? 
+
+[Parking\_B] 39:18 
+
+Who have Taranto or just in general? 
+
+[Parking\_A] 39:21 
+
+In general. 
+
+[Parking\_C] 39:24 
+
+Yeah. 
+
+[Parking\_A] 39:25 
+
+Anh. 
+
+[Parking\_B] 39:25 
+
+Not off the top, not off the top of my head, no. 
+
+[Parking\_A] 39:27 
+
+Okay. 
+
+[Parking\_C] 39:27 
+
+No, I think it like with it with our neighbouring boroughs, I would say we're probably more advanced than they are at the moment in terms of like the virtual system. And I know like Sutton are really behind compared to us. That's not to say that obviously, you know, we can't change things, but 
+
+[Parking\_A] 39:28 
+
+Okay. 
+
+Okay. 
+
+[Onyx\_A] 39:34 
+
+Mm. 
+
+[Parking\_C] 39:46 
+
+I don't know. I mean, we can speak to our new parking service manager. She's just come over from, where's she come from, [Parking\_B]? Obviously, that's a really big borough as well. So it might be that she can give us some information. So we have, you know, we can go and ask those questions, but I don't really know about that much. 
+
+[Parking\_B] 39:52 
+
+Uh, Lambeth. 
+
+[Parking\_A] 39:54 
+
+Okay. 
+
+[Parking\_B] 39:54 
+
+Yeah. 
+
+[Parking\_A] 40:03 
+
+Number, so Westminster might be a good one because they have a really high revenue from parking. So yeah, it might be a one less nothing. 
+
+[Parking\_C] 40:07 
+
+Yeah. 
+
+[Parking\_A] 40:13 
+
+Last look again. 
+
+[Parking\_C] 40:13 
+
+really complicated parking scheme as well. I remember, in fact, do they use Taranto? I think they might use Taranto. 
+
+[Parking\_A] 40:16 
+
+Yeah. 
+
+[Parking\_C] 40:20 
+
+I don't know, we can find out. We can certainly ask some questions. 
+
+[Parking\_A] 40:21 
+
+Yeah. 
+
+[Parking\_B] 40:21 
+
+Yeah, we'll reach out to the, yeah, we can get our contacts from that. 
+
+[Parking\_A] 40:25 
+
+Oh, that'd be really helpful, I'm sure. Thank you. 
+
+[Onyx\_A] 40:27 
+
+Perfect, thank you all. Right, I believe that's up to you, [Onyx\_B]. 
+
+[Parking\_B] 40:31 
+
+Thank you. So as for parking suspensions, I suppose one question we want to, one thing we're a bit confused of is why payment is taken before review and is this to, I mean, our guess is that it's the discourage. 
+
+Bad applications. 
+
+[Parking\_B] 40:53 
+
+Yeah, so we used to do that. We used to have the application come through to us first, but then you're chasing the supplier for the payment and some order a resident for payment. And when they're not getting back, and because we've got such a short window to have the signs issued, 
+
+[Parking\_B] 40:56 
+
+Boy. 
+
+What? 
+
+[Parking\_B] 41:12 
+
+out to the engineers, they need to have it up seven days before. It was just, it was that kind of, they pay now, then we would obviously go back to them. But what we caught, obviously moving from what we had before to that was perfect. But now what we've got is, as you said, is if somebody hasn't filled it out or we've already got a suspension there or Thames Water 
+
+[Parking\_B] 41:21 
+
+Mm. 
+
+Mhm. 
+
+[Parking\_B] 41:32 
+
+completely dug up the whole of that road, we have to go back to that and say, sorry, you can't have this. And then we either rearrange the dates for them and keep the payment or we completely refund them and they reply at a later date when they can. So moving from where we were before, that was an improvement. But now looking at where we are now, 
+
+[Parking\_C] 41:49 
+
+Right. 
+
+[Parking\_B] 41:53 
+
+is kind of, well, hold on, it's not that great either as well, to be fair. 
+
+[Parking\_B] 41:55 
+
+Okay. 
+
+[Parking\_A] 41:59 
+
+I was just thinking about, you know, how we book our holidays with Airbnb and Booking.com. We make a payment, but they don't take the payment. 
+
+Until... 
+
+[Parking\_B] 42:13 
+
+You mean hold it? So yeah, that's like a, I think, yeah, till it's improved. Yeah. So again, yeah, that would probably be a big discussion we would need to have with our payment system at Atlante, whether it's something they can do. But yeah, yeah, I know what you mean. A lot of places do do that. They don't actually sign off that payment until 
+
+[Parking\_A] 42:14 
+
+They hold it. 
+
+[Parking\_B] 42:16 
+
+Boy. 
+
+[Parking\_A] 42:17 
+
+And then, then, yeah. 
+
+[Parking\_C] 42:24 
+
+Yeah. 
+
+[Parking\_A] 42:25 
+
+And. 
+
+[Parking\_B] 42:33 
+
+we actually go, yeah, confirmed. But yeah, that would be more of a conversation we would need to have with, I believe it's Gerge or something like that, who works with Adelante directly. So might be something we could ask. 
+
+[Parking\_A] 42:35 
+
+Yes. 
+
+Yeah. 
+
+[Parking\_B] 42:46 
+
+Mm. 
+
+[Parking\_A] 42:47 
+
+Yeah, I'll take that away. I'll speak to Shivani first, 'cause she's doing all payment stuff here, so she probably know, so yeah, action for me to take away and speak to Siobhan. 
+
+[Parking\_B] 42:49 
+
+Yeah. 
+
+Yeah, she, yeah, yeah. 
+
+[Parking\_A] 42:57 
+
+But would that something be? 
+
+Welcome to [Parking\_B], and would you? 
+
+[Parking\_C] 43:02 
+
+Yeah, I think so. Even if we had it as like a sort of like a booking fee as such. So they pay the booking fee and then any other payments that are due, if they're not met on time, then the, you know, suspensions cancelled, but we retain the booking fee because that would be a way to encourage people to make sure that like once we've authorised it, they go online and pay for it. 
+
+[Parking\_B] 43:03 
+
+Fun. 
+
+[Parking\_A] 43:16 
+
+Okay. 
+
+[Parking\_C] 43:23 
+
+And that's more aimed at the utility companies because the like the residents will do it because if they're moving out of their house, they're desperate for us to spend bays. It's the utility companies that we struggle with because they can actually just turn up and take bays out and not pay us. If they're doing emergency works, they are actually allowed 
+
+[Parking\_B] 43:30 
+
+Yeah. 
+
+[Parking\_C] 43:42 
+
+to park there and take up bays. So it's trying to get that balance right so that we can actually, you know, manage to tie down the utility companies and get money out of them because like I say, once they're there, it's impossible to do that. 
+
+[Parking\_A] 43:58 
+
+And policy wise, can we introduce booking fee without having to go through cabinet and stuff? 
+
+[Parking\_C] 44:05 
+
+Well, we've got an admin fee at the moment. It might just be a case of changing. 
+
+[Parking\_B] 44:05 
+
+We've got an admin series. 
+
+The name? 
+
+[Parking\_C] 44:10 
+
+the name of it, possibly, I don't know, not too sure about. 
+
+[Parking\_B] 44:14 
+
+Because the admin fee is non-refundable. So regardless, they pay 37, 36, 75 on top of their application price, but that's non-refundable. So the moment we issued a suspension, if they don't need it or anymore, they don't get that admin feedback because we've done the work. 
+
+[Parking\_C] 44:15 
+
+Possible. 
+
+[Parking\_A] 44:17 
+
+Okay. 
+
+[Parking\_C] 44:19 
+
+Yeah. 
+
+[Parking\_A] 44:23 
+
+Okay. 
+
+What about if you don't issue it? Do you remember the admin fee? 
+
+[Parking\_B] 44:34 
+
+The. 
+
+We would reimburse their admin fee if it's completely like that, the bays are taken out, we wouldn't keep that. We would like if that's no fault of their own, like we would refund that, yeah. 
+
+[Parking\_A] 44:49 
+
+Doctor. 
+
+[Parking\_B] 44:52 
+
+Okay, so I continue. So I suppose the second one, I guess there was a bit of discussion of already, but what manual systems are used for review? Is there anything to add to that? 
+
+[Parking\_B] 45:09 
+
+No, we just use, we use the internal built in e-form for them when they apply. We use obviously our Excel spreadsheet that we set up for keeping the data and we also save all the suspensions that we do within our SharePoint for any like amendments or anything that we need to cheque audit wise. So 
+
+[Parking\_B] 45:28 
+
+Bully. 
+
+[Parking\_B] 45:29 
+
+Yeah, that's all we use really for them at the moment. 
+
+[Parking\_B] 45:32 
+
+Right, okay. And then, yeah, how are the engineers, so like traffic wardens, I assume, on how are they notified and are there like latencies in the transfer from the permit team to them? 
+
+[Parking\_C] 45:50 
+
+No, so the actual enforcement officers aren't notified in advance. They're just, they'll be aware of it because obviously signs are put up. So, I mean, it might be that sometimes normally what would happen is, you know, if somebody's parked in a suspended bay, we'd get a phone call from the person who suspended the bay. 
+
+[Parking\_B] 45:56 
+
+Boy. 
+
+Boy, OK. 
+
+[Parking\_C] 46:09 
+
+we would cheque to make sure the vehicle parked there wasn't one that was in the bay when the signs went up. And if they weren't, we would then actually contact the CEOs and get somebody to go around there and issue a ticket. I don't know if you've sort of read through the T's and C's, but one thing we are actually unable to do in Merton is we can't remove vehicles. So if there is somebody parked in a suspended bay that 
+
+The most that we can do is issue them with a PCN. We can't actually lift the vehicle and move them. 
+
+[Parking\_B] 46:35 
+
+Bye. 
+
+[Parking\_B] 46:38 
+
+It might also be worth mentioning, Jack, our engineers come in every morning to collect our suspensions. They collect, so when we process them, we print them off and they come in at 10 o'clock every morning to pick up the new suspensions to put them out on the road. 
+
+[Parking\_B] 46:38 
+
+Okay. 
+
+OK, I guess I guess for I guess this was kind of covered too, but is there anything to add for what problems or inefficiencies do do the field teams themselves face? 
+
+[Parking\_C] 47:13 
+
+I think the biggest challenge that we have is the resources that we have available to us in terms of doing the site cheques. So we get a request for somebody who wants 5 bays outside whatever address. Now the only thing we've got to rely on are Google Maps, which obviously can be out of date, and some 
+
+[Parking\_B] 47:13 
+
+Kate. 
+
+[Parking\_C] 47:33 
+
+like Merton CPZ maps, which again, if it's a CPZ that was introduced, you know, 20 years ago or something, it might not be that they're the most up-to-date maps. And so what sometimes happens is we then, you know, maybe amend the request that's come through, print the sheets off, 
+
+[Parking\_B] 47:43 
+
+Void. 
+
+[Parking\_C] 47:51 
+
+our engineers collect them when they go on site to actually put these signs up, they then come back to us and say, there's a disabled bay there. But it has, it wasn't on Google Maps because it might have been, you know, three years ago. And so that's the kind of stuff for us, which does cause a lot of issues for us because then, you know, we have to amend the paperwork. The engineers are going back out on site again. 
+
+[Parking\_B] 47:59 
+
+Mo. 
+
+[Parking\_C] 48:14 
+
+That's, yeah, that's probably I would say the hardest part for us is just getting those locations right. 
+
+I mean, at times we will ask if it's a really complex suspension, we will ask the engineers to do a site visit for us before we actually do any of the admin side of it. Obviously, that's their time that's spent then going out to do that. 
+
+[Parking\_B] 48:36 
+
+Hi. 
+
+[Parking\_A] 48:38 
+
+If I can come in, I was just going to ask [Parking\_C], in all those CP zone maps, are they developed with the KIS team or? 
+
+This is separate from the GIS team. 
+
+[Parking\_C] 48:54 
+
+I'm not too sure on that. [Parking\_B]'s probably more clued up on that side of it. We've got two types, haven't we? 
+
+[Parking\_B] 49:00 
+
+Started, start this. 
+
+Yeah, so we've got the GIS mapping ones, but I believe the bays are not actually really pinpointed. So again, we would find a challenge with that. The maps that we, the problem we've got as well is kind of, the maps that we use are not owned by us. They're owned by traffic and highways, and they're very out of date, and so they're completely really old. So 
+
+[Parking\_C] 49:07 
+
+Nine. 
+
+[Parking\_B] 49:24 
+
+We're relying on that communication, as [Parking\_C] said there. So if traffic and highways sign off a new disabled bay, or let's just say cycle bays or electric bays, they put these in. They don't tell us. We don't have no update of these really. Like the electric bays we might get an e-mail of, but then it won't be updated on any maps. 
+
+[Parking\_C] 49:40 
+
+Mm. 
+
+[Parking\_B] 49:43 
+
+we might have emails, but then the e-mail doesn't mean much to us because it's not on the map. Like, and we don't design our maps, we don't have that luxury. So, so it's a kind of the problem, this problem will just get worse and worse as it keeps every year goes on, because those maps are just not changing. And as I said, we're using Google Maps. 
+
+[Parking\_B] 49:48 
+
+Big Mo. 
+
+Mhm. 
+
+[Parking\_B] 50:02 
+
+but we should be able to use our own maps with the exact location. So if traffic and highways put in four electric bays, they should represent on that map the next day or within two weeks. So we know that they're there. So, but the problem we've got is the communication. They're so out of date. 
+
+[Parking\_C] 50:05 
+
+Mm. 
+
+Yeah, I think as well, we did have a couple of years back, we did meet with Bentley, didn't we, [Parking\_B]? And he was explaining to us like the mapping, the interactive mapping system. And you know, the fact that people would be able to go in and actually click the base they want, it would identify any clashes if someone else has suspended the base or 
+
+[Parking\_B] 50:27 
+
+Yeah. 
+
+[Parking\_A] 50:29 
+
+Mhm. 
+
+[Parking\_B] 50:31 
+
+Yes. 
+
+[Parking\_C] 50:40 
+
+you know, if there's any higher sort of like areas where somebody wants to take out an entire rd or something, it would let us know how many residents we've got with permits for those roads as well and all that kind of thing. But as it stands at the moment, the maps that we use will just show an area within a CPZ. They don't actually show us individual bays and how many are there. 
+
+[Parking\_B] 51:07 
+
+Reply. 
+
+Okay, so all I suppose for five, how are parking suspension records currently stored and managed? I suppose we sort of covered that. So my understanding is parking suspension doesn't use Taranto as opposed to permits and 
+
+the records go into Excel spreadsheet and a SharePoint is involved, is that correct? Is there anything to add to that? 
+
+[Parking\_B] 51:35 
+
+Yeah. 
+
+[Parking\_C] 51:37 
+
+Yeah. 
+
+[Parking\_B] 51:37 
+
+[GPR\_B]. 
+
+[Parking\_C] 51:40 
+
+Yeah. 
+
+[Parking\_B] 51:40 
+
+Oh, that's fine, that's correct, yeah. 
+
+[Parking\_B] 51:41 
+
+OK, bye. OK, thank you. So, I believe that's... 
+
+[Parking\_C] 51:45 
+
+I don't know if it's worth mentioning to you as well that obviously we've spoken a lot obviously about the signs, but we also do produce a separate document, which is what the 
+
+[Parking\_B] 51:51 
+
+Mm. 
+
+[Parking\_C] 51:56 
+
+motorists or the vehicle has to display in their vehicle so that it matches the sign. And I think that we do have to have both parts of that. So I just thought I'd mention that just for anything that you're sort of looking into, there would need to be some kind of connexion to the person parked in that bay. 
+
+[Parking\_B] 52:07 
+
+Mm. 
+
+[Parking\_C] 52:16 
+
+And the, and the, you know, the signs so that they know that that's actually valid for them to be there. 
+
+[Parking\_B] 52:17 
+
+Mm. 
+
+So both would have to be physical things, yeah, okay. 
+
+[Parking\_C] 52:22 
+
+Yeah, yeah. 
+
+[Parking\_A] 52:24 
+
+So is that by, because it could be any vehicle for suspension, it's not by vehicle, is it? It's to that person for that bin. 
+
+[Parking\_C] 52:33 
+
+Yeah, that's it. Yeah. So we don't ask for the vehicle specifics. We would just e-mail whoever's applied for the suspension. We would e-mail them a copy, a more detailed copy of what the sign is, and then that's what they display in their vehicle. 
+
+[Parking\_B] 52:35 
+
+Yeah. 
+
+[Parking\_A] 52:38 
+
+Anh. 
+
+Okay. 
+
+[Parking\_B] 52:49 
+
+Lie. 
+
+[Onyx\_A] 52:51 
+
+Could I ask how, pardon me, is that also a manual process or do you have some kind of templates that you're using whenever you're sending out these emails? Okay. 
+
+[Parking\_C] 52:57 
+
+the template. So those templates come through as part of the e-form application process. 
+
+[Onyx\_A] 53:02 
+
+Oh, I see. 
+
+Okay, perfect. 
+
+[Parking\_B] 53:04 
+
+Yeah, it generates the form for us, but we still have to amend each form because part of the process for our suspensions is if the customer doesn't put the door range in, then we need to do that. So for example, if you go online and do a suspension, but you need 4 bays outside 75, 
+
+[Parking\_B] 53:04 
+
+Inbox. 
+
+[Parking\_B] 53:24 
+
+the PCN team needed 75 to let's just say 83 like so you need to work out the door ranges to cover those four bays. So if the customer doesn't put that we have to we have to then edit each document to do that. 
+
+[Onyx\_A] 53:29 
+
+Mm. 
+
+I see, and does that kind of go back to the maps problem you mentioned, because it may not be clear necessarily how bays line up with reality on the ground, if you like. 
+
+[Parking\_B] 53:45 
+
+Yeah, yeah. 
+
+Yeah, you'll get a permit agent sitting there sometimes and going 79, 81, no, there's not 8. So it's quite a lot of sitting there doing manual work. And because on Google, you sometimes have to zoom in and you don't have the door number showing. So then you zoom out and you're trying to work with the old maps and Google to go, right, I think it's that. So 
+
+[Onyx\_A] 53:54 
+
+Mm. 
+
+[Parking\_C] 53:56 
+
+Mm. 
+
+[Onyx\_A] 54:02 
+
+Yeah. 
+
+[Parking\_B] 54:08 
+
+There is a lot of work that could be approved, definitely. 
+
+[Parking\_C] 54:10 
+
+Yeah. 
+
+[Onyx\_A] 54:12 
+
+Yeah, I'm with you because from the sounds of it, it sounds like your people on the ground, every time they're trying to actually put things down, it becomes a mini detective kind of whiteboard situation, sort of, yeah. 
+
+[Parking\_C] 54:19 
+
+Yeah, it does. I had one the other day that I was helping one of the team members with, and actually it was only by chance that I kind of came out of the road, was on the main road, turned round, and then thankfully it was on a junction. And then obviously the footage, because that was more recent than the actual rd itself, showed me what the bay was. 
+
+[Parking\_B] 54:20 
+
+Yes. 
+
+[Onyx\_A] 54:32 
+
+Mm. 
+
+I see. 
+
+[Parking\_C] 54:39 
+
+So it's really fiddly. It is very fiddly when you get, especially when you get the complicated ones. 
+
+[Onyx\_A] 54:45 
+
+Mm. 
+
+[Parking\_B] 54:45 
+
+Mm. 
+
+[Onyx\_A] 54:46 
+
+Okay, awesome. Thank you. Back to you, [Onyx\_B]. 
+
+[Parking\_B] 54:50 
+
+Okay, I believe that's everything for the parking suspension questions. So that is everything from our side. Thanks for listening. 
+
+[Parking\_C] 55:02 
+
+Mhm. 
+
+[Onyx\_A] 55:06 
+
+I think that should cover most of what I set out on the agenda. So I guess in the last couple of minutes, if anyone had anything else they wanted to share from either Onyx or Merton side, now's the time. 
+
+[Parking\_B] 55:10 
+
+Mm. 
+
+[Parking\_A] 55:17 
+
+I think. 
+
+[Parking\_B] 55:18 
+
+No, I think tonight. Oh, God, sorry, Joana. 
+
+[Parking\_A] 55:20 
+
+No, go on, [Parking\_B]. Sorry, go. 
+
+[Parking\_B] 55:21 
+
+Now, I was just going to say, as I said, it sounds promising, especially if it is the suspension one, would be something if we can get something out of this work from you guys with this, this would be most welcome. And obviously what we'll do now, we'll take this away, but we'll provide you with a work document that just does the step by step from the suspension in. So you can just get an 
+
+[Parking\_C] 55:27 
+
+Yeah. 
+
+[Parking\_B] 55:42 
+
+a real good understanding of how we actually do it. 
+
+[Onyx\_A] 55:45 
+
+That sounds awesome. I guess one thing that we didn't touch on, potentially with the suspension, we haven't actually been able to kind of mock apply ourselves. So having the process from the back office's point of view would be really helpful. But also, I guess, I'm not sure how far we could progress if we tried to apply, but it might be, I'd have to e-mail you, but it might be the case that 
+
+[Parking\_B] 55:55 
+
+Mm. 
+
+[Onyx\_A] 56:05 
+
+Would it be possible for us to kind of simulate that from the applicant side as well, just to see what that's all like? 
+
+[Parking\_C] 56:12 
+
+I think you can but obviously you get to the point of payment which is where you'd have to stop it unless we can see if there's any test versions of it maybe. 
+
+[Onyx\_A] 56:14 
+
+Okay. 
+
+That's what I was thinking. 
+
+Oh, that actually sounds very promising if that's too old, yeah. 
+
+[Parking\_C] 56:24 
+
+Yeah, okay. 
+
+[Parking\_B] 56:26 
+
+Yeah, we. 
+
+[Onyx\_A] 56:26 
+
+Just so we have that kind of full picture. 
+
+[Parking\_C] 56:28 
+
+Yeah. 
+
+[Parking\_B] 56:28 
+
+Yeah. 
+
+[Parking\_C] 56:31 
+
+And I guess just from our sort of... 
+
+[Parking\_A] 56:31 
+
+Trinh. 
+
+[Parking\_C] 56:35 
+
+part as well, it would be quite useful for us to know. I mean, obviously, we've kind of stressed that suspensions for us would be our preference in terms of what you work on. Obviously, I understand that that might not be possible. So before we go away and start doing too much work behind the scenes on suspensions, I suppose it would be useful for us to kind of know when roughly you're going to make the decision or when you can find out 
+
+which area are you going to be focusing on? Because like I say, there's no point in us putting journey maps together and, you know, trying to get test systems and stuff if actually the suspension part of it isn't possible. 
+
+[Onyx\_A] 57:10 
+
+That's very fair. I think going off what [Parking\_A] mentioned earlier, we'll talk with our module supervisors, but I just, I can't obviously get some, but I would suspect they would actually kind of bounce it back to us and say whatever you and Merton agree on will be fine. So we'll go away and talk to them and discuss between ourselves. But 
+
+[Parking\_C] 57:22 
+
+Of life. 
+
+[Onyx\_A] 57:28 
+
+I don't know, gentlemen, what do we think in terms of the time frame, kind of by maybe end of this week at the latest? Doesn't sound too difficult to do. 
+
+[Onyx\_C] 57:37 
+
+Yeah, I think we can get a response from about this week in time for our next meeting as well. So I think as soon as they get back to us, we can e-mail you with whatever they get back to us with and then we can go from there. 
+
+[Onyx\_A] 57:40 
+
+Okay. 
+
+[Parking\_C] 57:40 
+
+Ohh. 
+
+Yeah, sounds good. Thank you. 
+
+[Parking\_B] 57:48 
+
+KIS. 
+
+[Parking\_A] 57:49 
+
+Thank you. My question was going to be around kind of what [Onyx\_C] mentioned is next meeting, how often are we having these meetings and who's required that kind of stuff? 
+
+[Onyx\_A] 57:49 
+
+You're very welcome. 
+
+Yeah, we'd suspect, so we've been told once a week check-in time. And then in terms of the time you can give us, we'd kind of appreciate around an hour. It wouldn't necessarily always be to that, but just to allow both sides to take stock, especially once we've started prototyping kind of a week, sort of a few weeks down the line, it would be very helpful if we could have 
+
+[Parking\_A] 58:06 
+
+Okay. 
+
+[Onyx\_A] 58:22 
+
+relevant team members just to kind of demonstrate what we've done. And in terms of who's available, but kind of whoever's available, really, just because I feel like especially at these early stages, the more minds we have looking at problem, the better, because a lot of the insights we've had from today are just purely from partner team members mentioning kind of stuff we couldn't even have thought of. So 
+
+[Parking\_A] 58:34 
+
+Yeah. 
+
+[Parking\_C] 58:41 
+
+And. 
+
+[Onyx\_A] 58:41 
+
+Yeah, we clarify each week then. 
+
+[Parking\_A] 58:41 
+
+So is that once, all right, so is that once a week for an hour? 
+
+[Onyx\_A] 58:45 
+
+Yeah, well, not necessarily an hour, but you know, up to an hour would be great. 
+
+[Parking\_A] 58:47 
+
+Yeah. 
+
+Okay, so do you want to just go ahead and put those in because I know everyone's diary gets really busy. So if and obviously, if one session you don't need it, when we can't attend, then we can communicate that, but it's important to get it in the diary. 
+
+[Parking\_C] 58:49 
+
+Mhm. 
+
+[Parking\_B] 58:50 
+
+Din. 
+
+[Onyx\_A] 58:55 
+
+Mm. 
+
+Okay, that sounds awesome. I'll deal with that as soon as we're done here. 
+
+[Parking\_A] 59:06 
+
+Really helpful, yeah. 
+
+[Parking\_B] 59:08 
+
+Just, just to let you know, on the weeks Monday, Tuesday, and Thursdays, I start at 10 over about 12 past 10, so I'm not round around 9, but [Parking\_C]'s around if you don't work on Thursdays. 
+
+[Onyx\_A] 59:17 
+
+Mm. 
+
+[Parking\_C] 59:20 
+
+I don't, yeah, I don't work Tuesday. What day is that about? Tuesday and Thursday. 
+
+[Parking\_B] 59:22 
+
+Here's you. 
+
+[Onyx\_A] 59:24 
+
+Okay. 
+
+[Parking\_B] 59:24 
+
+Yeah, yeah, so, but yeah, any other any other days, 9am is fine, I can do. 
+
+[Parking\_A] 59:25 
+
+So, maybe if we could... 
+
+[Onyx\_A] 59:29 
+
+Okay, perfect. 
+
+[Parking\_B] 59:31 
+
+Sure. 
+
+[Parking\_C] 59:32 
+
+So A Wednesday, actually the same time as today would probably work quite well, wouldn't it? If that works for everybody else. Yeah, because you're not travelling in that daytime, so. 
+
+[Onyx\_A] 59:32 
+
+Awesome. 
+
+[Parking\_B] 59:35 
+
+Yeah, that's a good one. 
+
+[Onyx\_A] 59:36 
+
+Yeah, that works. 
+
+[Parking\_A] 59:37 
+
+Yeah. 
+
+Yeah. 
+
+[Parking\_B] 59:40 
+
+Yes, that works. 
+
+[Parking\_B] 59:42 
+
+Yes. 
+
+[Parking\_C] 59:43 
+
+Yeah. 
+
+[Onyx\_A] 59:43 
+
+All right, perfect. And I think on the top of my head that works on Exide as well. Okay, so I'll get that booked in after this. Thank you. 
+
+[Parking\_B] 59:47 
+
+Yeah. 
+
+[Onyx\_C] 59:48 
+
+Yeah. 
+
+[Parking\_A] 59:49 
+
+Brilliant. Thank you. 
+
+[Parking\_C] 59:49 
+
+Apply. 
+
+[Parking\_B] 59:50 
+
+Lovely. 
+
+[Onyx\_A] 59:50 
+
+Perfect. 
+
+[Parking\_C] 59:51 
+
+Thanks so much. 
+
+[Parking\_B] 59:52 
+
+Thank you for your time. Take care. Thank you. Bye. 
+
+[Onyx\_A] 59:52 
+
+Thank you for your time, everyone. 
+
+[Onyx\_C] 59:53 
+
+Thank you so much. Thank you. Thank you. 
+
+Have a nice day, everyone. Thank you. Bye-bye. 
+
+ 
